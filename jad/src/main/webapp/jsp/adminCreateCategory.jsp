@@ -18,7 +18,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Create New Category</title>
+    <title>Create New Category testing</title>
     <style>
         /* Basic CSS to create a card layout */
         body {
