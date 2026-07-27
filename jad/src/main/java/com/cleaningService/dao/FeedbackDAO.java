@@ -1,105 +1,515 @@
+/*
+ * JAD-CA1
+ * Class-DIT/FT/2A/23
+ * Student Name: Thiri Lae Win, Moe Myat Thwe
+ * Admin No.: P2340739, P2340362
+ */
+
 package com.cleaningService.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+
 import java.util.ArrayList;
 import java.util.List;
-
 
 import com.cleaningService.model.Feedback;
 import com.cleaningService.util.DBConnection;
 
 public class FeedbackDAO {
-	
-	/* 
-	 * JAD-CA1
-	 * Class-DIT/FT/2A/23
-	 * Student Name: Moe Myat Thwe
-	 * Admin No.: P2340362
+
+	/*
+	 * Add feedback for one booking.
 	 */
-	
-    public boolean addFeedback(int userId, int bookingId, int subServiceId, String comments, int rating) {
-        String sql = "INSERT INTO feedback (user_id, booking_id, service_id, comment, rating) VALUES (?, ?, ?, ?, ?)";
+	public boolean addFeedback(
+			int userId,
+			int bookingId,
+			int serviceId,
+			String comments,
+			int rating) {
 
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+		String sql =
+				"INSERT INTO feedback " +
+				"(userid, bookingid, serviceid, comment, rating) " +
+				"VALUES (?, ?, ?, ?, ?)";
 
-            statement.setInt(1, userId);
-            statement.setInt(2, bookingId);
-            statement.setInt(3, subServiceId);
-            statement.setString(4, comments);
-            statement.setInt(5, rating);
+		try (
+			Connection connection =
+					DBConnection.getConnection();
 
-            int rowsInserted = statement.executeUpdate();
-            return rowsInserted > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return false;
-    }
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
 
-	
-	/* 
-	 * JAD-CA1
-	 * Class-DIT/FT/2A/23
-	 * Student Name: Thiri Lae Win
-	 * Admin No.: P2340739
+			statement.setInt(
+					1,
+					userId
+			);
+
+			statement.setInt(
+					2,
+					bookingId
+			);
+
+			statement.setInt(
+					3,
+					serviceId
+			);
+
+			statement.setString(
+					4,
+					comments
+			);
+
+			statement.setInt(
+					5,
+					rating
+			);
+
+			return statement.executeUpdate() > 0;
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/*
+	 * Check whether the customer has already submitted
+	 * feedback for this booking.
 	 */
-    
-    /////////////////////////////////////////////////////////////////////////////
-    // ADMIN side
-    /////////////////////////////////////////////////////////////////////////////
-    public int retrieveFeedbackNum() {
-    	int count = 0;
-	    String sql = "SELECT COUNT(id) AS feedbackCount FROM feedback";
+	public boolean feedbackExists(
+			int userId,
+			int bookingId) {
 
-	    try (Connection connection = DBConnection.getConnection();
-	         PreparedStatement stmt = connection.prepareStatement(sql);
-	         ResultSet resultSet = stmt.executeQuery()) {
+		String sql =
+				"SELECT id " +
+				"FROM feedback " +
+				"WHERE userid = ? " +
+				"AND bookingid = ?";
 
-	        if (resultSet.next()) {
-	            count = resultSet.getInt("feedbackCount");
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
-	    return count;
-    }
-    
-    public List<Feedback> retrieveAllFeedbacks() {
-        List<Feedback> feedbackList = new ArrayList<>();
-        String sql = "SELECT fb.id, fb.comments, fb.rating, u.name AS customer_name, s.name AS service_name "
-                     + "FROM feedback fb "
-                     + "JOIN users u ON fb.user_id = u.id "
-                     + "JOIN service s ON fb.service_id = s.id ";
+		try (
+			Connection connection =
+					DBConnection.getConnection();
 
-        try (Connection connection = DBConnection.getConnection();
-             PreparedStatement pstmt = connection.prepareStatement(sql);
-             ResultSet rs = pstmt.executeQuery()) {
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
 
-            while (rs.next()) {
-                Feedback feedback = new Feedback(0,null,0,null,null,0);
-                
-                feedback.setId(rs.getInt("id"));
-                feedback.setUsername(rs.getString("customer_name"));  // Correctly map customer_name
-                feedback.setServiceName(rs.getString("service_name")); // Correctly map service_name
-                feedback.setRating(rs.getInt("rating"));
-                feedback.setComments(rs.getString("comments"));
-                
-                feedbackList.add(feedback);
-                System.out.println("id" + feedback.getId());
-                System.out.println("comment" + feedback.getComments());
-                System.out.println("name" + feedback.getUsername());
+			statement.setInt(
+					1,
+					userId
+			);
 
-            }
+			statement.setInt(
+					2,
+					bookingId
+			);
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
 
-        System.out.println("Feedback list size: " + feedbackList.size()); // Check how many records are retrieved
-        return feedbackList;  
-    }
+				return resultSet.next();
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/*
+	 * Retrieve feedback belonging to one customer.
+	 */
+	public List<Feedback> retrieveFeedbackByUser(
+			int userId) {
+
+		List<Feedback> feedbackList =
+				new ArrayList<>();
+
+		String sql =
+				"SELECT " +
+				"f.id, " +
+				"f.bookingid, " +
+				"f.comment, " +
+				"f.rating, " +
+				"s.name AS service_name " +
+				"FROM feedback f " +
+				"JOIN service s " +
+				"ON f.serviceid = s.id " +
+				"WHERE f.userid = ? " +
+				"ORDER BY f.created DESC";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					userId
+			);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				while (resultSet.next()) {
+
+					Feedback feedback =
+							new Feedback();
+
+					feedback.setId(
+							resultSet.getInt(
+									"id"
+							)
+					);
+
+					feedback.setBooking_id(
+							resultSet.getInt(
+									"bookingid"
+							)
+					);
+
+					feedback.setComments(
+							resultSet.getString(
+									"comment"
+							)
+					);
+
+					feedback.setRating(
+							resultSet.getInt(
+									"rating"
+							)
+					);
+
+					feedback.setServiceName(
+							resultSet.getString(
+									"service_name"
+							)
+					);
+
+					feedbackList.add(
+							feedback
+					);
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return feedbackList;
+	}
+
+	/*
+	 * Retrieve one feedback record belonging to a customer.
+	 */
+	public Feedback retrieveFeedbackById(
+			int feedbackId,
+			int userId) {
+
+		Feedback feedback = null;
+
+		String sql =
+				"SELECT " +
+				"f.id, " +
+				"f.bookingid, " +
+				"f.comment, " +
+				"f.rating, " +
+				"s.name AS service_name " +
+				"FROM feedback f " +
+				"JOIN service s " +
+				"ON f.serviceid = s.id " +
+				"WHERE f.id = ? " +
+				"AND f.userid = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					feedbackId
+			);
+
+			statement.setInt(
+					2,
+					userId
+			);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				if (resultSet.next()) {
+
+					feedback =
+							new Feedback();
+
+					feedback.setId(
+							resultSet.getInt(
+									"id"
+							)
+					);
+
+					feedback.setBooking_id(
+							resultSet.getInt(
+									"bookingid"
+							)
+					);
+
+					feedback.setComments(
+							resultSet.getString(
+									"comment"
+							)
+					);
+
+					feedback.setRating(
+							resultSet.getInt(
+									"rating"
+							)
+					);
+
+					feedback.setServiceName(
+							resultSet.getString(
+									"service_name"
+							)
+					);
+				}
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return feedback;
+	}
+
+	/*
+	 * Update feedback belonging to the logged-in customer.
+	 */
+	public boolean updateFeedback(
+			int feedbackId,
+			int userId,
+			String comments,
+			int rating) {
+
+		String sql =
+				"UPDATE feedback " +
+				"SET comment = ?, rating = ? " +
+				"WHERE id = ? " +
+				"AND userid = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setString(
+					1,
+					comments
+			);
+
+			statement.setInt(
+					2,
+					rating
+			);
+
+			statement.setInt(
+					3,
+					feedbackId
+			);
+
+			statement.setInt(
+					4,
+					userId
+			);
+
+			return statement.executeUpdate() > 0;
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/*
+	 * Delete only feedback belonging to the logged-in customer.
+	 */
+	public boolean deleteFeedback(
+			int feedbackId,
+			int userId) {
+
+		String sql =
+				"DELETE FROM feedback " +
+				"WHERE id = ? " +
+				"AND userid = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					feedbackId
+			);
+
+			statement.setInt(
+					2,
+					userId
+			);
+
+			return statement.executeUpdate() > 0;
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/////////////////////////////////////////////////////////////////////////////
+	// ADMIN
+	/////////////////////////////////////////////////////////////////////////////
+
+	public int retrieveFeedbackNum() {
+
+		int count = 0;
+
+		String sql =
+				"SELECT COUNT(id) AS feedback_count " +
+				"FROM feedback";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql);
+
+			ResultSet resultSet =
+					statement.executeQuery()
+		) {
+
+			if (resultSet.next()) {
+
+				count =
+						resultSet.getInt(
+								"feedback_count"
+						);
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return count;
+	}
+
+	/*
+	 * Admin can retrieve feedback from every customer.
+	 */
+	public List<Feedback> retrieveAllFeedbacks() {
+
+		List<Feedback> feedbackList =
+				new ArrayList<>();
+
+		String sql =
+				"SELECT " +
+				"f.id, " +
+				"f.bookingid, " +
+				"f.comment, " +
+				"f.rating, " +
+				"u.name AS customer_name, " +
+				"s.name AS service_name " +
+				"FROM feedback f " +
+				"JOIN users u " +
+				"ON f.userid = u.id " +
+				"JOIN service s " +
+				"ON f.serviceid = s.id " +
+				"ORDER BY f.created DESC";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql);
+
+			ResultSet resultSet =
+					statement.executeQuery()
+		) {
+
+			while (resultSet.next()) {
+
+				Feedback feedback =
+						new Feedback();
+
+				feedback.setId(
+						resultSet.getInt(
+								"id"
+						)
+				);
+
+				feedback.setBooking_id(
+						resultSet.getInt(
+								"bookingid"
+						)
+				);
+
+				feedback.setComments(
+						resultSet.getString(
+								"comment"
+						)
+				);
+
+				feedback.setRating(
+						resultSet.getInt(
+								"rating"
+						)
+				);
+
+				feedback.setUsername(
+						resultSet.getString(
+								"customer_name"
+						)
+				);
+
+				feedback.setServiceName(
+						resultSet.getString(
+								"service_name"
+						)
+				);
+
+				feedbackList.add(
+						feedback
+				);
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return feedbackList;
+	}
 }

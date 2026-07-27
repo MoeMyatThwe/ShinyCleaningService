@@ -1,11 +1,12 @@
-<%-- 
+<%--  
     JAD-CA1
     Class-DIT/FT/2A/23
-    Student Name: Thiri Lae Win
-    Admin No.: P2340739
+    Student Name: Thiri Lae Win, Moe Myat Thwe
+    Admin No.: P2340739, P2340362
 --%>
 
-<%@ page language="java" contentType="text/html; charset=UTF-8"
+<%@ page language="java"
+	contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 
 <%@ page import="java.util.List"%>
@@ -16,13 +17,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 	<meta charset="UTF-8">
+
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0">
+
 	<title>All Categories</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminRetrieveAllCategories.css?v=1">
-		
+		href="<%=request.getContextPath()%>/css/adminRetrieveAllCategories.css?v=3">
+
+	<link rel="stylesheet"
+		href="<%=request.getContextPath()%>/css/adminModal.css?v=1">
+
 </head>
 
 <body>
@@ -30,8 +40,11 @@
 	<%@ include file="adminNavbar.jsp"%>
 
 	<%
-	CategoryDAO categoryDAO = new CategoryDAO();
-	List<Category> categories = categoryDAO.getAllCategory();
+	CategoryDAO categoryDAO =
+			new CategoryDAO();
+
+	List<Category> categories =
+			categoryDAO.getAllCategory();
 	%>
 
 	<main class="main-content">
@@ -40,62 +53,169 @@
 
 			<div class="section-header">
 
-				<div>
+				<div class="section-title">
+
 					<h2>All Categories</h2>
-					<p>View and manage all cleaning service categories.</p>
+
+					<p>
+						View each category, its available services,
+						and the number of customer bookings received.
+					</p>
+
 				</div>
 
-				<button class="create-btn"
-					onclick="location.href='adminCreateCategory.jsp'">
+				<a
+					class="create-btn"
+					href="<%=request.getContextPath()%>/jsp/adminCreateCategory.jsp">
+
 					Create New Category
-				</button>
+
+				</a>
 
 			</div>
 
 			<div class="table-container">
 
 				<table>
+
 					<thead>
+
 						<tr>
+
 							<th>Category Name</th>
+
+							<th>Services</th>
+
+							<th>Bookings</th>
+
 							<th>Actions</th>
+
 						</tr>
+
 					</thead>
 
 					<tbody>
 
 						<%
-						if (categories != null && !categories.isEmpty()) {
+						if (categories != null
+								&& !categories.isEmpty()) {
+
 							for (Category category : categories) {
+
+								String deleteFormId =
+										"deleteCategoryForm"
+										+ category.getId();
 						%>
 
 						<tr>
-							<td><%=category.getCategoryName()%></td>
+
+							<td class="category-name-cell">
+
+								<strong>
+									<%=category.getCategoryName()%>
+								</strong>
+
+								<%
+								if (category.getDescription() != null
+										&& !category.getDescription()
+												.trim()
+												.isEmpty()) {
+								%>
+
+								<span class="category-description">
+									<%=category.getDescription()%>
+								</span>
+
+								<%
+								}
+								%>
+
+							</td>
+
+							<td>
+
+								<span class="summary-badge service-count-badge">
+
+									<%=category.getServiceCount()%>
+
+									<%=category.getServiceCount() == 1
+											? "Service"
+											: "Services"%>
+
+								</span>
+
+							</td>
+
+							<td>
+
+								<span class="summary-badge booking-count-badge">
+
+									<%=category.getBookingCount()%>
+
+									<%=category.getBookingCount() == 1
+											? "Booking"
+											: "Bookings"%>
+
+								</span>
+
+							</td>
 
 							<td class="action-cell">
 
-								<button class="btn-update"
-									onclick="location.href='adminUpdateCategory.jsp?categoryId=<%=category.getId()%>'">
-									Update
-								</button>
+								<a
+									class="btn-update"
+									href="<%=request.getContextPath()%>/jsp/adminUpdateCategory.jsp?categoryId=<%=category.getId()%>">
 
-								<button class="btn-delete"
-									onclick="if (confirm('Are you sure you want to delete this category?')) location.href='adminDeleteCategory.jsp?categoryId=<%=category.getId()%>'">
-									Delete
-								</button>
+									Update
+
+								</a>
+
+								<form
+									id="<%=deleteFormId%>"
+									class="delete-category-form"
+									method="post"
+									action="<%=request.getContextPath()%>/jsp/adminDeleteCategory.jsp">
+
+									<input
+										type="hidden"
+										name="categoryId"
+										value="<%=category.getId()%>">
+
+									<button
+										type="button"
+										class="btn-delete"
+										onclick="openAdminModal(
+											'<%=deleteFormId%>',
+											'Delete Category',
+											'Are you sure you want to delete this category?'
+										)">
+
+										Delete
+
+									</button>
+
+								</form>
 
 							</td>
+
 						</tr>
 
 						<%
 							}
+
 						} else {
 						%>
 
 						<tr>
-							<td colspan="2" class="empty-message">
+
+							<td
+								colspan="4"
+								class="empty-message">
+
 								No categories found.
+
 							</td>
+
 						</tr>
 
 						<%
@@ -103,6 +223,7 @@
 						%>
 
 					</tbody>
+
 				</table>
 
 			</div>
@@ -110,6 +231,12 @@
 		</section>
 
 	</main>
+
+	<%@ include file="adminModal.jsp"%>
+
+	<script
+		src="<%=request.getContextPath()%>/javaScript/adminModal.js?v=1">
+	</script>
 
 </body>
 </html>

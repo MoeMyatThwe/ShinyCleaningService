@@ -1,0 +1,23 @@
+﻿# Environment files containing secrets
+.env
+**/.env
+.env.*
+**/.env.*
+
+# Allow safe example files
+!.env.example
+!**/.env.example
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# Build output
+bin/
+target/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

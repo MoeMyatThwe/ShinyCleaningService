@@ -16,24 +16,29 @@
 <%@ page import="com.cleaningService.dao.BookingDAO"%>
 <%@ page import="com.cleaningService.model.Booking"%>
 
+<%@ include file="authCheck.jsp"%>
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+
 	<meta charset="UTF-8">
+
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0">
 
 	<title>Manage Bookings</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminManageBooking.css?v=7">
+		href="<%=request.getContextPath()%>/css/adminManageBooking.css?v=8">
 
-	<!-- Used for pagination styling -->
 	<link rel="stylesheet"
 		href="<%=request.getContextPath()%>/css/adminTableTools.css?v=3">
 
-	<!-- Font Awesome icons -->
 	<link rel="stylesheet"
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
 </head>
 
 <body>
@@ -41,47 +46,65 @@
 	<%@ include file="adminNavbar.jsp"%>
 
 	<%
-	BookingDAO bookingDAO = new BookingDAO();
+	BookingDAO bookingDAO =
+			new BookingDAO();
 
 	List<Booking> bookings =
 			bookingDAO.retrieveAllBookings();
 
-	/*
-	 * TreeSet stores only unique values and sorts
-	 * the filter choices alphabetically.
-	 */
-	Set<String> categories = new TreeSet<>();
-	Set<String> addresses = new TreeSet<>();
-	Set<String> statuses = new TreeSet<>();
+	Set<String> categories =
+			new TreeSet<>();
+
+	Set<String> addresses =
+			new TreeSet<>();
+
+	Set<String> statuses =
+			new TreeSet<>();
 
 	if (bookings != null) {
 
 		for (Booking booking : bookings) {
 
-			String category = booking.getCategoryName();
+			String category =
+					booking.getCategoryName();
 
 			if (category != null
 					&& !category.trim().isEmpty()) {
 
-				categories.add(category.trim());
+				categories.add(
+						category.trim());
 			}
 
-			String address = booking.getServiceAddress();
+			String address =
+					booking.getServiceAddress();
 
 			if (address != null
 					&& !address.trim().isEmpty()) {
 
-				addresses.add(address.trim());
+				addresses.add(
+						address.trim());
 			}
 
-			String status = booking.getStatus();
+			String status =
+					booking.getStatus();
 
 			if (status != null
 					&& !status.trim().isEmpty()) {
 
-				statuses.add(status.trim());
+				statuses.add(
+						status.trim());
 			}
 		}
+	}
+
+	String bookingSuccessMessage =
+			(String) session.getAttribute(
+					"bookingSuccessMessage");
+
+	if (bookingSuccessMessage != null) {
+
+		session.removeAttribute(
+				"bookingSuccessMessage");
 	}
 	%>
 
@@ -97,6 +120,38 @@
 
 		</section>
 
+		<%
+		if (bookingSuccessMessage != null) {
+		%>
+
+		<div
+			id="bookingSuccessMessage"
+			class="booking-success-message">
+
+			<span class="booking-success-icon">
+				<i class="fa-solid fa-check"></i>
+			</span>
+
+			<span>
+				<%=bookingSuccessMessage%>
+			</span>
+
+			<button
+				type="button"
+				id="closeBookingSuccess"
+				class="close-success-message"
+				aria-label="Close">
+
+				&times;
+
+			</button>
+
+		</div>
+
+		<%
+		}
+		%>
+
 		<section class="booking-section">
 
 			<div class="section-heading">
@@ -106,11 +161,19 @@
 					<h2>All Bookings</h2>
 
 					<p>
+
 						Showing
+
 						<span id="bookingResultCount">
-							<%=bookings == null ? 0 : bookings.size()%>
+
+							<%=bookings == null
+									? 0
+									: bookings.size()%>
+
 						</span>
+
 						booking(s)
+
 					</p>
 
 				</div>
@@ -123,7 +186,9 @@
 				<div class="search-container">
 
 					<span class="search-icon">
+
 						<i class="fa-solid fa-magnifying-glass"></i>
+
 					</span>
 
 					<input
@@ -141,7 +206,7 @@
 
 			</div>
 
-			<!-- Booking filter buttons -->
+			<!-- Filters -->
 			<div class="booking-filter-bar">
 
 				<!-- Category filter -->
@@ -180,7 +245,9 @@
 									type="checkbox"
 									value="<%=category%>">
 
-								<span><%=category%></span>
+								<span>
+									<%=category%>
+								</span>
 
 							</label>
 
@@ -240,7 +307,9 @@
 									type="checkbox"
 									value="<%=status%>">
 
-								<span><%=status%></span>
+								<span>
+									<%=status%>
+								</span>
 
 							</label>
 
@@ -300,7 +369,9 @@
 									type="checkbox"
 									value="<%=address%>">
 
-								<span><%=address%></span>
+								<span>
+									<%=address%>
+								</span>
 
 							</label>
 
@@ -324,7 +395,7 @@
 
 				</div>
 
-				<!-- Booking date filter -->
+				<!-- Date filter -->
 				<div class="filter-dropdown">
 
 					<button
@@ -374,7 +445,6 @@
 
 				</div>
 
-				<!-- Clear filters -->
 				<button
 					type="button"
 					id="resetBookingFilters"
@@ -390,24 +460,42 @@
 
 			<div class="table-container">
 
-				<table>
+				<table class="booking-table">
 
 					<thead>
 
 						<tr>
+
 							<th>Booking ID</th>
+
 							<th>Customer Name</th>
+
 							<th>Customer Email</th>
+
 							<th>Phone Number</th>
+
 							<th>Service</th>
+
 							<th>Category</th>
+
 							<th>Service Address</th>
+
 							<th>Date</th>
+
 							<th>Time</th>
+
 							<th>Duration</th>
+
 							<th>Special Request</th>
+
 							<th>Status</th>
+
 							<th>Total Price</th>
+
+							<th class="sticky-action-column">
+								Actions
+							</th>
+
 						</tr>
 
 					</thead>
@@ -426,29 +514,48 @@
 								boolean noSpecialRequest =
 										specialRequest == null
 										|| specialRequest.trim().isEmpty()
-										|| specialRequest.equalsIgnoreCase("NA")
-										|| specialRequest.equalsIgnoreCase("NIL");
+										|| "NA".equalsIgnoreCase(
+												specialRequest.trim())
+										|| "NIL".equalsIgnoreCase(
+												specialRequest.trim());
 
 								String statusClass =
 										"status-default";
 
+								String currentStatus =
+										booking.getStatus();
+
 								if ("Completed".equalsIgnoreCase(
-										booking.getStatus())) {
+										currentStatus)) {
 
 									statusClass =
 											"status-completed";
 
 								} else if ("In Progress".equalsIgnoreCase(
-										booking.getStatus())) {
+										currentStatus)) {
 
 									statusClass =
 											"status-progress";
 
-								} else if ("Not Completed".equalsIgnoreCase(
-										booking.getStatus())) {
+								} else if ("Pending".equalsIgnoreCase(
+										currentStatus)
+										|| "Not Completed".equalsIgnoreCase(
+												currentStatus)) {
 
 									statusClass =
 											"status-not-completed";
+
+								} else if ("Confirmed".equalsIgnoreCase(
+										currentStatus)) {
+
+									statusClass =
+											"status-confirmed";
+
+								} else if ("Cancelled".equalsIgnoreCase(
+										currentStatus)) {
+
+									statusClass =
+											"status-cancelled";
 								}
 
 								String categoryValue =
@@ -470,6 +577,50 @@
 										booking.getDate() == null
 										? ""
 										: booking.getDate().trim();
+
+								String customerName =
+										booking.getCustomerName() == null
+										? ""
+										: booking.getCustomerName();
+
+								String customerEmail =
+										booking.getCustomerEmail();
+
+								String customerPhone =
+										booking.getCustomerPhone();
+
+								String serviceName =
+										booking.getServiceName() == null
+										? ""
+										: booking.getServiceName();
+
+								String categoryName =
+										booking.getCategoryName() == null
+										? ""
+										: booking.getCategoryName();
+
+								String serviceAddress =
+										booking.getServiceAddress() == null
+										? ""
+										: booking.getServiceAddress();
+
+								String bookingDate =
+										booking.getDate() == null
+										? ""
+										: booking.getDate();
+
+								String bookingTime =
+										booking.getTime() == null
+										? ""
+										: booking.getTime();
+
+								if (bookingTime.length() >= 5) {
+
+									bookingTime =
+											bookingTime.substring(
+													0,
+													5);
+								}
 						%>
 
 						<tr
@@ -483,15 +634,12 @@
 							</td>
 
 							<td>
-								<%=booking.getCustomerName()%>
+								<%=customerName%>
 							</td>
 
 							<td>
 
 								<%
-								String customerEmail =
-										booking.getCustomerEmail();
-
 								if (customerEmail == null
 										|| customerEmail.trim().isEmpty()) {
 								%>
@@ -521,9 +669,6 @@
 							<td>
 
 								<%
-								String customerPhone =
-										booking.getCustomerPhone();
-
 								if (customerPhone == null
 										|| customerPhone.trim().isEmpty()) {
 								%>
@@ -545,27 +690,30 @@
 							</td>
 
 							<td>
-								<%=booking.getServiceName()%>
+								<%=serviceName%>
 							</td>
 
 							<td>
-								<%=booking.getCategoryName()%>
+								<%=categoryName%>
+							</td>
+
+							<td class="service-address-cell">
+								<%=serviceAddress%>
 							</td>
 
 							<td>
-								<%=booking.getServiceAddress()%>
+								<%=bookingDate%>
 							</td>
 
 							<td>
-								<%=booking.getDate()%>
+								<%=bookingTime%>
 							</td>
 
 							<td>
-								<%=booking.getTime()%>
-							</td>
-
-							<td>
-								<%=booking.getDuration()%> hour(s)
+								<%=booking.getDuration()%>
+								hour<%=booking.getDuration() == 1
+										? ""
+										: "s"%>
 							</td>
 
 							<td class="special-request">
@@ -593,15 +741,36 @@
 							<td>
 
 								<span class="status <%=statusClass%>">
-									<%=booking.getStatus()%>
+
+									<%=currentStatus == null
+											|| currentStatus.trim().isEmpty()
+											? "Unknown"
+											: currentStatus%>
+
 								</span>
 
 							</td>
 
-							<td>
+							<td class="price-cell">
+
 								$<%=String.format(
 										"%.2f",
 										booking.getTotalPrice())%>
+
+							</td>
+
+							<td class="sticky-action-column booking-action-cell">
+
+								<a
+									href="<%=request.getContextPath()%>/jsp/adminUpdateBooking.jsp?bookingId=<%=booking.getId()%>"
+									class="booking-edit-button">
+
+									<i class="fa-solid fa-pen"></i>
+
+									<span>Update</span>
+
+								</a>
+
 							</td>
 
 						</tr>
@@ -615,7 +784,7 @@
 						<tr class="empty-row">
 
 							<td
-								colspan="13"
+								colspan="14"
 								class="empty-message">
 
 								No bookings available.
@@ -638,9 +807,32 @@
 
 	</main>
 
-	<!-- Booking page uses its own JavaScript file -->
 	<script
-		src="<%=request.getContextPath()%>/javaScript/adminBookingFilter.js?v=5">
+		src="<%=request.getContextPath()%>/javaScript/adminBookingFilter.js?v=6">
+	</script>
+
+	<script>
+		const closeBookingSuccess =
+			document.getElementById(
+				"closeBookingSuccess"
+			);
+
+		const bookingSuccessMessage =
+			document.getElementById(
+				"bookingSuccessMessage"
+			);
+
+		if (closeBookingSuccess
+				&& bookingSuccessMessage) {
+
+			closeBookingSuccess.addEventListener(
+				"click",
+				function () {
+
+					bookingSuccessMessage.remove();
+				}
+			);
+		}
 	</script>
 
 </body>

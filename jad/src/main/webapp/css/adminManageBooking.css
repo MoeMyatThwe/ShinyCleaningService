@@ -13,6 +13,13 @@ Admin No.: P2340362
     box-sizing: border-box;
 }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
 body {
     min-height: 100vh;
     font-family: Arial, sans-serif;
@@ -44,14 +51,76 @@ body {
 .page-heading p {
     color: #6b625d;
     font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Booking update success message */
+.booking-success-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 24px;
+    padding: 14px 16px;
+
+    color: #315f3c;
+    background-color: #e4f5e8;
+    border: 1px solid #b7dfc0;
+    border-left: 5px solid #527f5e;
+    border-radius: 8px;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.booking-success-icon {
+    display: inline-flex;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    color: white;
+    background-color: #527f5e;
+    border-radius: 50%;
+}
+
+.close-success-message {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    padding: 0;
+
+    color: #315f3c;
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close-success-message:hover {
+    background-color: rgba(82, 127, 94, 0.12);
 }
 
 /* Booking table section */
 .booking-section {
+    width: 100%;
     padding: 25px;
+
     background-color: white;
     border: 1px solid #ddd;
     border-radius: 10px;
+
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -61,6 +130,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+
     margin-bottom: 20px;
 }
 
@@ -81,6 +151,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+
     margin-bottom: 16px;
 }
 
@@ -93,24 +164,32 @@ body {
 .search-container input {
     width: 100%;
     padding: 11px 14px 11px 42px;
+
     color: #333;
     background-color: white;
+
     border: 1px solid #ccc;
     border-radius: 7px;
+
+    font-family: Arial, sans-serif;
     font-size: 0.95rem;
 }
 
 .search-container input:focus {
     outline: none;
     border-color: #674636;
-    box-shadow: 0 0 0 2px rgba(103, 70, 54, 0.15);
+
+    box-shadow:
+        0 0 0 2px rgba(103, 70, 54, 0.15);
 }
 
 .search-icon {
     position: absolute;
     top: 50%;
     left: 15px;
+
     color: #777;
+
     transform: translateY(-50%);
     pointer-events: none;
 }
@@ -127,11 +206,16 @@ body {
 .page-button {
     min-width: 38px;
     padding: 8px 11px;
+
     color: #674636;
     background-color: white;
+
     border: 1px solid #cdbdaf;
     border-radius: 6px;
+
+    font-family: Arial, sans-serif;
     font-size: 0.88rem;
+
     cursor: pointer;
 }
 
@@ -161,6 +245,7 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
+
     margin-bottom: 22px;
 }
 
@@ -173,24 +258,24 @@ body {
     display: flex;
     align-items: center;
     gap: 9px;
+
     min-height: 42px;
     padding: 9px 15px;
+
     color: #674636;
     background-color: white;
+
     border: 1px solid #cdbdaf;
     border-radius: 22px;
+
     font-family: Arial, sans-serif;
     font-size: 0.9rem;
     font-weight: bold;
+
     cursor: pointer;
 }
 
-.filter-dropdown-button:hover {
-    color: white;
-    background-color: #674636;
-    border-color: #674636;
-}
-
+.filter-dropdown-button:hover,
 .filter-dropdown-button.has-filter {
     color: white;
     background-color: #674636;
@@ -201,17 +286,21 @@ body {
     font-size: 0.75rem;
 }
 
-/* Number shown when multiple options are selected */
+/* Number shown when options are selected */
 .filter-count {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     min-width: 21px;
     height: 21px;
     padding: 0 6px;
+
     color: #674636;
     background-color: white;
+
     border-radius: 50%;
+
     font-size: 0.75rem;
 }
 
@@ -220,15 +309,21 @@ body {
     position: absolute;
     top: calc(100% + 8px);
     left: 0;
-    z-index: 200;
+    z-index: 500;
+
     display: none;
+
     min-width: 250px;
     max-height: 310px;
     padding: 14px;
+
     overflow-y: auto;
+
     background-color: white;
+
     border: 1px solid #ddd;
     border-radius: 9px;
+
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
@@ -248,7 +343,9 @@ body {
     display: flex;
     align-items: center;
     gap: 9px;
+
     padding: 8px 6px;
+
     border-radius: 5px;
     cursor: pointer;
 }
@@ -260,6 +357,7 @@ body {
 .filter-checkbox input {
     width: 16px;
     height: 16px;
+
     accent-color: #674636;
     cursor: pointer;
 }
@@ -285,6 +383,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 6px;
+
     margin-bottom: 14px;
 }
 
@@ -301,30 +400,39 @@ body {
 .date-filter-group input {
     width: 100%;
     padding: 9px;
+
     color: #333;
     background-color: white;
+
     border: 1px solid #ccc;
     border-radius: 6px;
+
     font-family: Arial, sans-serif;
 }
 
 .date-filter-group input:focus {
     outline: none;
     border-color: #674636;
-    box-shadow: 0 0 0 2px rgba(103, 70, 54, 0.15);
+
+    box-shadow:
+        0 0 0 2px rgba(103, 70, 54, 0.15);
 }
 
 /* Reset filters button */
 .reset-filter-button {
     min-height: 42px;
     padding: 9px 15px;
+
     color: #674636;
     background-color: white;
+
     border: 1px solid #cdbdaf;
     border-radius: 22px;
+
     font-family: Arial, sans-serif;
     font-size: 0.9rem;
     font-weight: bold;
+
     cursor: pointer;
 }
 
@@ -348,59 +456,96 @@ body {
     text-decoration: underline;
 }
 
-/* Table */
+/*
+ * Scrollable table wrapper.
+ * The Actions column remains fixed on the right.
+ */
 .table-container {
+    position: relative;
+
     width: 100%;
+    max-width: 100%;
+
     overflow-x: auto;
+    overflow-y: visible;
+
+    border: 1px solid #ded5ce;
+    border-radius: 8px;
+
+    -webkit-overflow-scrolling: touch;
 }
 
-table {
+/* Table */
+.booking-table {
     width: 100%;
-    min-width: 1650px;
-    border-collapse: collapse;
+    min-width: 1800px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background-color: white;
 }
 
-table th,
-table td {
+.booking-table th,
+.booking-table td {
     padding: 14px 16px;
+
     text-align: left;
     vertical-align: middle;
+
     border-bottom: 1px solid #ddd;
 }
 
-table th {
+.booking-table th {
     color: white;
     background-color: #674636;
+
     font-weight: bold;
     white-space: nowrap;
 }
 
-table td {
+.booking-table td {
+    background-color: white;
     white-space: nowrap;
 }
 
-table tbody tr:nth-child(even) {
+.booking-table tbody tr:nth-child(even) td {
     background-color: #fffaf0;
 }
 
-table tbody tr:hover {
+.booking-table tbody tr:hover td {
     background-color: #f3e8d8;
 }
 
-/* Allow long address and special request text to wrap */
-table td:nth-child(7),
-table td:nth-child(11) {
-    min-width: 190px;
-    max-width: 280px;
-    white-space: normal;
-    overflow-wrap: break-word;
+/* Keep header corners rounded */
+.booking-table thead th:first-child {
+    border-top-left-radius: 7px;
 }
 
+/*
+ * Do not round the ordinary final header because
+ * the sticky Actions column receives the right corner.
+ */
+.booking-table thead th:last-child {
+    border-top-right-radius: 7px;
+}
+
+/* Long address and request text */
+.booking-table td:nth-child(7),
+.booking-table td:nth-child(11),
+.service-address-cell,
 .special-request {
     min-width: 190px;
     max-width: 280px;
+
     white-space: normal;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+}
+
+.price-cell {
+    color: #674636;
+    font-weight: bold;
 }
 
 /* Muted placeholder text */
@@ -412,8 +557,11 @@ table td:nth-child(11) {
 /* Booking status labels */
 .status {
     display: inline-block;
+
     padding: 6px 10px;
+
     border-radius: 20px;
+
     font-size: 0.85rem;
     font-weight: bold;
     white-space: nowrap;
@@ -434,15 +582,130 @@ table td:nth-child(11) {
     background-color: #fde2e2;
 }
 
+.status-confirmed {
+    color: #315d86;
+    background-color: #e2effb;
+}
+
+.status-cancelled {
+    color: #872f2f;
+    background-color: #f8dede;
+}
+
 .status-default {
     color: #555;
     background-color: #e9e9e9;
 }
 
+/*
+ * Sticky Actions column.
+ * It remains visible when the table is scrolled horizontally.
+ */
+.booking-table .sticky-action-column {
+    position: sticky;
+    right: 0;
+    z-index: 20;
+
+    min-width: 135px;
+    width: 135px;
+
+    text-align: center;
+
+    border-left: 1px solid #d5c7bc;
+
+    box-shadow:
+        -7px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Sticky header must appear over sticky body cells */
+.booking-table thead .sticky-action-column {
+    z-index: 40;
+
+    color: white;
+    background-color: #674636;
+
+    border-left-color: #8c6654;
+}
+
+/* Sticky body cell backgrounds */
+.booking-table tbody tr:nth-child(odd)
+.sticky-action-column {
+    background-color: white;
+}
+
+.booking-table tbody tr:nth-child(even)
+.sticky-action-column {
+    background-color: #fffaf0;
+}
+
+.booking-table tbody tr:hover
+.sticky-action-column {
+    background-color: #f3e8d8;
+}
+
+.booking-action-cell {
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Update button */
+.booking-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-width: 96px;
+    min-height: 39px;
+    padding: 9px 13px;
+
+    color: white;
+    background-color: #674636;
+
+    border: 1px solid #674636;
+    border-radius: 6px;
+
+    font-size: 0.88rem;
+    font-weight: bold;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.booking-edit-button:hover {
+    color: white;
+    background-color: #835945;
+    border-color: #835945;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 3px 7px rgba(0, 0, 0, 0.15);
+}
+
+.booking-edit-button i {
+    font-size: 0.82rem;
+}
+
+/* Empty state */
 .empty-message {
     padding: 25px;
-    text-align: center;
+
     color: #777;
+    background-color: white;
+
+    text-align: center;
+}
+
+.empty-row:hover .empty-message {
+    background-color: white;
 }
 
 /* Responsive layout */
@@ -465,12 +728,24 @@ table td:nth-child(11) {
     .booking-page-content {
         padding: 110px 20px 40px;
     }
+
+    .booking-section {
+        padding: 20px;
+    }
+
+    .booking-table .sticky-action-column {
+        min-width: 125px;
+        width: 125px;
+    }
 }
 
 @media (max-width: 600px) {
     .booking-page-content {
-        padding-right: 15px;
-        padding-left: 15px;
+        padding: 105px 15px 35px;
+    }
+
+    .page-heading {
+        margin-bottom: 26px;
     }
 
     .page-heading h1 {
@@ -497,7 +772,9 @@ table td:nth-child(11) {
     .filter-dropdown-button,
     .reset-filter-button {
         justify-content: space-between;
+
         width: 100%;
+
         border-radius: 7px;
     }
 
@@ -506,9 +783,23 @@ table td:nth-child(11) {
         min-width: 100%;
     }
 
-    table th,
-    table td {
+    .booking-table {
+        min-width: 1720px;
+    }
+
+    .booking-table th,
+    .booking-table td {
         padding: 10px;
         font-size: 0.9rem;
+    }
+
+    .booking-table .sticky-action-column {
+        min-width: 112px;
+        width: 112px;
+    }
+
+    .booking-edit-button {
+        min-width: 82px;
+        padding: 8px 10px;
     }
 }

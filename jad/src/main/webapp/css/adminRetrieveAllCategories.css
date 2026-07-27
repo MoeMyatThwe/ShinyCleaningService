@@ -1,7 +1,7 @@
 /*
 JAD-CA1
 Class-DIT/FT/2A/23
-Student Name:  Moe Myat Thwe
+Student Name: Moe Myat Thwe
 Admin No.: P2340362
 */
 
@@ -13,6 +13,12 @@ Admin No.: P2340362
     box-sizing: border-box;
 }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     min-height: 100vh;
     font-family: Arial, sans-serif;
@@ -20,84 +26,179 @@ body {
     background-color: #fff8e1;
 }
 
-/* Main page area */
+/* =========================================================
+   Main page
+========================================================= */
+
 .main-content {
     width: 100%;
-    padding: 120px 30px 50px;
+    padding: 120px 30px 55px;
 }
 
-/* White content section */
 .categories-section {
-    padding: 35px;
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 32px;
+
+    background-color: #ffffff;
+    border: 1px solid #dfd4ca;
+    border-radius: 11px;
+
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.1);
 }
 
-/* Title and create button */
+/* =========================================================
+   Section header
+========================================================= */
+
 .section-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 28px;
+
     margin-bottom: 28px;
 }
 
+.section-title {
+    min-width: 0;
+}
+
 .section-header h2 {
-    margin-bottom: 10px;
+    margin: 0 0 9px;
+
     color: #674636;
-    font-size: 2.3rem;
+
+    font-size: 2.15rem;
     font-weight: bold;
+    line-height: 1.2;
 }
 
 .section-header p {
-    color: #555;
-    font-size: 1.25rem;
-    line-height: 1.5;
+    max-width: 760px;
+    margin: 0;
+
+    color: #6b625d;
+
+    font-size: 0.98rem;
+    line-height: 1.55;
 }
 
 /* Create category button */
+
 .create-btn {
-    flex-shrink: 0;
-    padding: 11px 18px;
-    color: white;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 11px 19px;
+
+    color: #ffffff;
     background-color: #674636;
-    border: none;
-    border-radius: 5px;
-    font-size: 14px;
+
+    border: 1px solid #674636;
+    border-radius: 7px;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
     font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+
     cursor: pointer;
-    transition: background-color 0.3s ease;
+
+    box-shadow:
+        0 3px 7px rgba(0, 0, 0, 0.12);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .create-btn:hover {
+    color: #ffffff;
     background-color: #835945;
+    border-color: #835945;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 10px rgba(0, 0, 0, 0.15);
 }
 
-/* Table wrapper */
+/* =========================================================
+   Table wrapper
+========================================================= */
+
 .table-container {
     width: 100%;
     overflow-x: auto;
+
+    border: 1px solid #ded5cd;
+    border-radius: 9px;
 }
 
-/* Categories table */
+.table-container::-webkit-scrollbar {
+    height: 10px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background-color: #f4ece3;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background-color: #bda99a;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background-color: #9e8270;
+}
+
+/* =========================================================
+   Categories table
+========================================================= */
+
 table {
     width: 100%;
+    min-width: 850px;
+
     border-collapse: collapse;
+    background-color: #ffffff;
 }
 
 table th,
 table td {
-    padding: 14px 16px;
+    padding: 15px 17px;
+
     text-align: left;
-    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+
+    border-bottom: 1px solid #e2d9d2;
 }
 
 table th {
-    color: white;
+    color: #ffffff;
     background-color: #674636;
+
+    font-size: 0.9rem;
     font-weight: bold;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+table th:first-child {
+    border-top-left-radius: 8px;
+}
+
+table th:last-child {
+    border-top-right-radius: 8px;
 }
 
 table tbody tr:nth-child(even) {
@@ -108,42 +209,173 @@ table tbody tr:hover {
     background-color: #f3e8d8;
 }
 
-/* Action buttons */
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================================
+   Category information
+========================================================= */
+
+.category-name-cell {
+    min-width: 270px;
+}
+
+.category-name-cell strong {
+    display: block;
+
+    color: #674636;
+
+    font-size: 0.98rem;
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+}
+
+.category-description {
+    display: block;
+
+    max-width: 440px;
+    margin-top: 6px;
+
+    color: #77706b;
+
+    font-size: 0.82rem;
+    line-height: 1.45;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Summary count badges
+========================================================= */
+
+.summary-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    min-width: 112px;
+    padding: 7px 12px;
+
+    border-radius: 18px;
+
+    font-size: 0.82rem;
+    font-weight: bold;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.service-count-badge {
+    color: #674636;
+    background-color: #f3e8d8;
+
+    border: 1px solid #dbc8b8;
+}
+
+.booking-count-badge {
+    color: #765500;
+    background-color: #fff1bd;
+
+    border: 1px solid #ead790;
+}
+
+/* =========================================================
+   Action buttons
+========================================================= */
+
 .action-cell {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+
+    min-width: 190px;
+}
+
+.delete-category-form {
+    margin: 0;
 }
 
 .btn-update,
 .btn-delete {
-    padding: 9px 16px;
-    color: white;
-    background-color: #674636;
-    border: none;
-    border-radius: 5px;
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 82px;
+    min-height: 38px;
+    padding: 8px 14px;
+
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.84rem;
     font-weight: bold;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+
     cursor: pointer;
-    transition: background-color 0.3s ease;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
-.btn-update:hover,
+.btn-update {
+    color: #674636;
+    background-color: #ffffff;
+
+    border: 1px solid #cdbdaf;
+}
+
+.btn-update:hover {
+    color: #674636;
+    background-color: #f3e8d8;
+    border-color: #bca896;
+
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    color: #ffffff;
+    background-color: #934141;
+
+    border: 1px solid #934141;
+}
+
 .btn-delete:hover {
-    background-color: #835945;
+    color: #ffffff;
+    background-color: #783333;
+    border-color: #783333;
+
+    transform: translateY(-1px);
 }
 
-/* Empty table message */
+/* =========================================================
+   Empty state
+========================================================= */
+
 .empty-message {
-    padding: 25px;
+    padding: 32px;
+
     color: #777;
+
+    font-size: 0.95rem;
     text-align: center;
 }
 
-/* Responsive design */
-@media (max-width: 800px) {
+/* =========================================================
+   Tablet
+========================================================= */
+
+@media (max-width: 900px) {
     .main-content {
-        padding: 110px 20px 40px;
+        padding: 110px 20px 45px;
     }
 
     .categories-section {
@@ -152,25 +384,29 @@ table tbody tr:hover {
 
     .section-header {
         align-items: flex-start;
-        flex-direction: column;
     }
 
     .section-header h2 {
-        font-size: 2rem;
-    }
-
-    .section-header p {
-        font-size: 1.1rem;
+        font-size: 1.95rem;
     }
 }
 
-@media (max-width: 600px) {
+/* =========================================================
+   Mobile
+========================================================= */
+
+@media (max-width: 650px) {
     .main-content {
-        padding: 100px 12px 30px;
+        padding: 100px 14px 35px;
     }
 
     .categories-section {
-        padding: 15px;
+        padding: 18px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 18px;
     }
 
     .section-header h2 {
@@ -178,22 +414,59 @@ table tbody tr:hover {
     }
 
     .section-header p {
-        font-size: 1rem;
+        font-size: 0.92rem;
+    }
+
+    .create-btn {
+        width: 100%;
     }
 
     table th,
     table td {
-        padding: 10px;
-        font-size: 0.9rem;
+        padding: 11px;
+        font-size: 0.86rem;
+    }
+
+    .category-name-cell {
+        min-width: 230px;
+    }
+
+    .summary-badge {
+        min-width: 100px;
+        padding: 7px 10px;
     }
 
     .action-cell {
-        align-items: stretch;
+        min-width: 145px;
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .delete-category-form {
+        width: 100%;
     }
 
     .btn-update,
     .btn-delete {
         width: 100%;
+    }
+}
+
+/* =========================================================
+   Very small mobile
+========================================================= */
+
+@media (max-width: 380px) {
+    .main-content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .categories-section {
+        padding: 14px;
+    }
+
+    .section-header h2 {
+        font-size: 1.55rem;
     }
 }

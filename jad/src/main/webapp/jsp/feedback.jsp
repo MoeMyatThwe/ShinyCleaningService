@@ -1,117 +1,468 @@
-<%-- 
+<%--  
     JAD-CA1
     Class-DIT/FT/2A/23
     Student Name: Moe Myat Thwe
     Admin No.: P2340362
 --%>
-<%@ include file="header.jsp" %> 
-<%@ include file="check.jsp" %>
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="true" %>
-<%@ page import="java.sql.*, com.cleaningService.util.DBConnection, com.cleaningService.dao.FeedbackDAO" %>
+
+<%@ page language="java"
+	contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"
+	session="true"%>
+
+<%@ page import="java.sql.Connection"%>
+<%@ page import="java.sql.PreparedStatement"%>
+<%@ page import="java.sql.ResultSet"%>
+<%@ page import="java.sql.SQLException"%>
+
+<%@ page import="com.cleaningService.dao.FeedbackDAO"%>
+<%@ page import="com.cleaningService.util.DBConnection"%>
+
+<%@ include file="header.jsp"%>
+
+<%
+Integer loggedInUserId =
+		(Integer) session.getAttribute("userId");
+
+String bookingIdText =
+		request.getParameter("bookingId");
+
+String serviceIdText =
+		request.getParameter("serviceId");
+
+Integer bookingId = null;
+Integer serviceId = null;
+
+String serviceName = "";
+String serviceImage = "";
+String pageError = null;
+
+String previousFeedback =
+		request.getParameter("feedback") == null
+				? ""
+				: request.getParameter("feedback");
+
+String previousRating =
+		request.getParameter("rating") == null
+				? ""
+				: request.getParameter("rating");
+
+if (loggedInUserId == null) {
+
+	pageError =
+			"Please log in to give feedback.";
+
+} else if (bookingIdText == null
+		|| bookingIdText.trim().isEmpty()
+		|| serviceIdText == null
+		|| serviceIdText.trim().isEmpty()) {
+
+	pageError =
+			"The booking information is missing.";
+
+} else {
+
+	try {
+		bookingId =
+				Integer.parseInt(
+						bookingIdText.trim());
+
+		serviceId =
+				Integer.parseInt(
+						serviceIdText.trim());
+
+		String sql =
+				"SELECT " +
+				"s.name AS service_name, " +
+				"s.image AS service_image, " +
+				"b.status " +
+				"FROM bookings b " +
+				"JOIN service s " +
+				"ON b.serviceid = s.id " +
+				"WHERE b.id = ? " +
+				"AND b.serviceid = ? " +
+				"AND b.userid = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(1, bookingId);
+			statement.setInt(2, serviceId);
+			statement.setInt(3, loggedInUserId);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				if (!resultSet.next()) {
+
+					pageError =
+							"The selected booking could not be found.";
+
+				} else {
+
+					serviceName =
+							resultSet.getString(
+									"service_name");
+
+					serviceImage =
+							resultSet.getString(
+									"service_image");
+
+					String status =
+							resultSet.getString(
+									"status");
+
+					if (!"Completed".equalsIgnoreCase(
+							status)) {
+
+						pageError =
+								"Feedback can only be submitted after the service is completed.";
+					}
+				}
+			}
+		}
+
+	} catch (NumberFormatException e) {
+
+		pageError =
+				"The booking information is invalid.";
+
+	} catch (SQLException e) {
+
+		e.printStackTrace();
+
+		pageError =
+				"Unable to retrieve the booking at the moment.";
+	}
+}
+
+if ("POST".equalsIgnoreCase(
+		request.getMethod())
+		&& pageError == null) {
+
+	String ratingText =
+			request.getParameter("rating");
+
+	String comments =
+			request.getParameter("feedback");
+
+	try {
+		if (ratingText == null
+				|| ratingText.trim().isEmpty()) {
+
+			throw new IllegalArgumentException(
+					"Please select a rating.");
+		}
+
+		if (comments == null
+				|| comments.trim().isEmpty()) {
+
+			throw new IllegalArgumentException(
+					"Please enter your feedback.");
+		}
+
+		int rating =
+				Integer.parseInt(
+						ratingText);
+
+		if (rating < 1 || rating > 5) {
+
+			throw new IllegalArgumentException(
+					"Rating must be between one and five stars.");
+		}
+
+		FeedbackDAO feedbackDAO =
+				new FeedbackDAO();
+
+		if (feedbackDAO.feedbackExists(
+				loggedInUserId,
+				bookingId)) {
+
+			throw new IllegalArgumentException(
+					"You have already submitted feedback for this booking.");
+		}
+
+		boolean saved =
+				feedbackDAO.addFeedback(
+						loggedInUserId,
+						bookingId,
+						serviceId,
+						comments.trim(),
+						rating);
+
+		if (saved) {
+
+			session.setAttribute(
+					"feedbackSuccessMessage",
+					"Thank you. Your feedback was submitted successfully.");
+
+			response.sendRedirect(
+					request.getContextPath()
+					+ "/jsp/yourFeedback.jsp");
+
+			return;
+
+		} else {
+
+			pageError =
+					"Your feedback could not be saved. Please try again.";
+		}
+
+	} catch (NumberFormatException e) {
+
+		pageError =
+				"The selected rating is invalid.";
+
+	} catch (IllegalArgumentException e) {
+
+		pageError =
+				e.getMessage();
+	}
+}
+
+String imageUrl;
+
+if (serviceImage == null
+		|| serviceImage.trim().isEmpty()) {
+
+	imageUrl =
+			request.getContextPath()
+			+ "/gallery/default-image.jpg";
+
+} else {
+
+	imageUrl =
+			request.getContextPath()
+			+ "/"
+			+ serviceImage;
+}
+%>
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Give Feedback</title>
-    <link rel="stylesheet" href="../css/home.css"> 
-    <link rel="stylesheet" href="../css/feedback.css"> 
+	<meta charset="UTF-8">
+
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0">
+
+	<title>Give Feedback | Shiny</title>
+
+	<link rel="stylesheet"
+		href="<%=request.getContextPath()%>/css/home.css?v=2">
+
+	<link rel="stylesheet"
+		href="<%=request.getContextPath()%>/css/feedback.css?v=5">
 </head>
+
 <body>
-    <div class="feedback-page"> 
-        <div class="feedback-container">
-            <h1>Give Feedback</h1>
-            <%
-            // Ensure user is logged in
-            if (userId == null) {
-                out.println("<p style='color:red;'>Please log in to give feedback.</p>");
-                return;
-            }
 
-            // Get bookingId and subServiceId from the request
-            String bookingId = request.getParameter("bookingId");
-            String subServiceId = request.getParameter("subServiceId");
+	<main class="feedback-page">
 
-            if (bookingId == null || subServiceId == null) {
-                out.println("<p style='color:red;'>Invalid request. Missing parameters.</p>");
-                return;
-            }
+		<a
+			href="<%=request.getContextPath()%>/jsp/serviceHistory.jsp"
+			class="feedback-back-button">
 
-            String serviceName = "";
-            String subServiceName = "";
+			<span aria-hidden="true">&larr;</span>
 
-            // Fetch service and sub-service names
-            try (Connection conn = DBConnection.getConnection();
-                 PreparedStatement stmt = conn.prepareStatement(
-                         "SELECT s.service_name, ss.sub_service_name " +
-                         "FROM sub_service ss " +
-                         "INNER JOIN service s ON ss.service_id = s.service_id " +
-                         "WHERE ss.sub_service_id = ?")) {
-                stmt.setInt(1, Integer.parseInt(subServiceId));
-                try (ResultSet rs = stmt.executeQuery()) {
-                    if (rs.next()) {
-                        serviceName = rs.getString("service_name");
-                        subServiceName = rs.getString("sub_service_name");
-                    }
-                }
-            } catch (SQLException e) {
-                out.println("<p style='color:red;'>Error fetching service details: " + e.getMessage() + "</p>");
-                return;
-            }
+			Back to Service History
 
-            // Display success or error messages
-            String message = (String) request.getAttribute("message");
-            if (message != null) {
-                out.println("<p style='color:green;'>" + message + "</p>");
-            }
+		</a>
 
-            String error = (String) request.getAttribute("error");
-            if (error != null) {
-                out.println("<p style='color:red;'>" + error + "</p>");
-            }
-            %>
+		<section class="feedback-container">
 
-            <!-- Feedback Form -->
-            <form method="post">
-                <p>Service: <%= serviceName %> - <%= subServiceName %></p>
-                <input type="hidden" name="bookingId" value="<%= bookingId %>">
-                <input type="hidden" name="subServiceId" value="<%= subServiceId %>">
+			<div class="feedback-heading">
 
-                <!-- Star Rating -->
-                <label for="rating">Rate the Service:</label>
-                <div class="star-rating">
-                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
-                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
-                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
-                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
-                    <input type="radio" id="star1" name="rating" value="1" required><label for="star1">★</label>
-                </div>
+				<h1>Give Feedback</h1>
 
-                <!-- Feedback Textarea -->
-                <label for="feedback">Your Feedback:</label>
-                <textarea id="feedback" name="feedback" rows="4" required></textarea>
+				<p>
+					Share your experience with this cleaning service.
+				</p>
 
-                <!-- Submit Button -->
-                <button type="submit" class="submit-btn">Submit Feedback</button>
-            </form>
+			</div>
 
-            <%
-            // Handle form submission
-            if ("POST".equalsIgnoreCase(request.getMethod())) {
-                String feedback = request.getParameter("feedback");
-                int rating = Integer.parseInt(request.getParameter("rating"));
+			<%
+			if (pageError != null) {
+			%>
 
-                // Insert feedback into the database
-                FeedbackDAO feedbackDAO = new FeedbackDAO();
-                boolean isSuccess = feedbackDAO.addFeedback(userId, Integer.parseInt(bookingId), Integer.parseInt(subServiceId), feedback, rating);
+			<div class="feedback-message error-message">
+				<%=pageError%>
+			</div>
 
-                if (isSuccess) {
-                    out.println("<p style='color:green;'>Thank you for your feedback!</p>");
-                } else {
-                    out.println("<p style='color:red;'>Error saving feedback. Please try again.</p>");
-                }
-            }
-            %>
-        </div>
-    </div>
-    <jsp:include page="../html/footer.html" />
+			<%
+			}
+			%>
+
+			<%
+			if (pageError == null) {
+			%>
+
+			<div class="feedback-service-summary">
+
+				<div class="feedback-image-container">
+
+					<img
+						src="<%=imageUrl%>"
+						alt="<%=serviceName%>"
+						class="feedback-service-image">
+
+				</div>
+
+				<div class="feedback-service-details">
+
+					<span>Service</span>
+
+					<h2>
+						<%=serviceName%>
+					</h2>
+
+					<p>
+						Booking #<%=bookingId%>
+					</p>
+
+				</div>
+
+			</div>
+
+			<form
+				method="post"
+				class="feedback-form">
+
+				<input
+					type="hidden"
+					name="bookingId"
+					value="<%=bookingId%>">
+
+				<input
+					type="hidden"
+					name="serviceId"
+					value="<%=serviceId%>">
+
+				<fieldset class="rating-fieldset">
+
+					<legend>
+						Rate the Service
+					</legend>
+
+					<div class="star-rating">
+
+						<input
+							type="radio"
+							id="star5"
+							name="rating"
+							value="5"
+							<%= "5".equals(previousRating)
+									? "checked"
+									: "" %>>
+
+						<label for="star5">
+							&#9733;
+						</label>
+
+						<input
+							type="radio"
+							id="star4"
+							name="rating"
+							value="4"
+							<%= "4".equals(previousRating)
+									? "checked"
+									: "" %>>
+
+						<label for="star4">
+							&#9733;
+						</label>
+
+						<input
+							type="radio"
+							id="star3"
+							name="rating"
+							value="3"
+							<%= "3".equals(previousRating)
+									? "checked"
+									: "" %>>
+
+						<label for="star3">
+							&#9733;
+						</label>
+
+						<input
+							type="radio"
+							id="star2"
+							name="rating"
+							value="2"
+							<%= "2".equals(previousRating)
+									? "checked"
+									: "" %>>
+
+						<label for="star2">
+							&#9733;
+						</label>
+
+						<input
+							type="radio"
+							id="star1"
+							name="rating"
+							value="1"
+							<%= "1".equals(previousRating)
+									? "checked"
+									: "" %>
+							required>
+
+						<label for="star1">
+							&#9733;
+						</label>
+
+					</div>
+
+				</fieldset>
+
+				<div class="feedback-form-group">
+
+					<label for="feedback">
+						Your Feedback
+					</label>
+
+					<textarea
+						id="feedback"
+						name="feedback"
+						rows="5"
+						maxlength="1000"
+						placeholder="Tell us what went well or what could be improved"
+						required><%=previousFeedback%></textarea>
+
+					<p class="feedback-help-text">
+						Maximum 1,000 characters.
+					</p>
+
+				</div>
+
+				<button
+					type="submit"
+					class="submit-btn">
+
+					Submit Feedback
+
+				</button>
+
+			</form>
+
+			<%
+			}
+			%>
+
+		</section>
+
+	</main>
+
+	<jsp:include page="../html/footer.html"/>
+
 </body>
 </html>

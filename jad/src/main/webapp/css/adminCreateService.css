@@ -1,0 +1,375 @@
+/* 
+JAD-CA1
+Class-DIT/FT/2A/23
+Student Name: Thiri Lae Win, Moe Myat Thwe
+Admin No.: P2340739, P2340362
+*/
+
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #fff8e1;
+}
+
+/* Main content */
+.create-service-content {
+    width: 100%;
+    padding: 120px 30px 50px;
+}
+
+/* Page title */
+.page-heading {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.page-heading h1 {
+    margin-bottom: 10px;
+    color: #6b4226;
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.page-heading p {
+    color: #6b625d;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Form card */
+.form-card {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.service-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #674636;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+/* Text fields */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    color: #333;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+    min-height: 125px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #674636;
+    box-shadow: 0 0 0 3px rgba(103, 70, 54, 0.14);
+}
+
+/* Price field */
+.price-input-container {
+    position: relative;
+}
+
+.price-symbol {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    color: #674636;
+    font-weight: bold;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.price-input-container input {
+    padding-left: 31px;
+}
+
+/* File input */
+.file-upload-area {
+    padding: 12px;
+    background-color: #fffaf0;
+    border: 1px dashed #cdbdaf;
+    border-radius: 7px;
+}
+
+.form-group input[type="file"] {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]:focus {
+    box-shadow: none;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 14px;
+    color: white;
+    background-color: #674636;
+    border: none;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: #835945;
+}
+
+.field-help {
+    color: #777;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.field-warning {
+    padding: 10px;
+    color: #8a5d00;
+    background-color: #fff1bd;
+    border: 1px solid #ead58d;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+/* Image preview */
+.image-preview-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.image-preview-container.show {
+    display: flex;
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: 240px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.1);
+}
+
+.remove-image-button {
+    padding: 8px 13px;
+    color: #9b3030;
+    background-color: white;
+    border: 1px solid #d8aaaa;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.remove-image-button:hover {
+    background-color: #fde2e2;
+}
+
+/* Buttons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.btn-cancel,
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    min-height: 43px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-cancel {
+    color: #674636;
+    background-color: white;
+    border: 1px solid #cdbdaf;
+}
+
+.btn-cancel:hover {
+    color: #674636;
+    background-color: #f3e8d8;
+    border-color: #674636;
+}
+
+.btn-submit {
+    color: white;
+    background-color: #674636;
+    border: 1px solid #674636;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background-color: #835945;
+    border-color: #835945;
+    transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+    color: #999;
+    background-color: #e5e5e5;
+    border-color: #d5d5d5;
+    cursor: not-allowed;
+}
+
+/* Messages */
+.message {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto 20px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.error-message {
+    color: #9b3030;
+    background-color: #fde2e2;
+    border: 1px solid #efb8b8;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .create-service-content {
+        padding: 110px 20px 40px;
+    }
+
+    .page-heading h1 {
+        font-size: 2.2rem;
+    }
+
+    .form-card {
+        max-width: 620px;
+        padding: 26px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .create-service-content {
+        padding: 100px 15px 35px;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 2rem;
+    }
+
+    .page-heading p {
+        font-size: 0.95rem;
+    }
+
+    .form-card {
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .service-form {
+        gap: 17px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        width: 100%;
+    }
+
+    .image-preview {
+        height: 210px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+    .create-service-content {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .form-card {
+        padding: 16px;
+    }
+
+    .image-preview {
+        height: 185px;
+    }
+}

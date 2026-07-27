@@ -1,182 +1,442 @@
+/*
+ * JAD-CA1
+ * Class-DIT/FT/2A/23
+ * Student Name: Thiri Lae Win, Moe Myat Thwe
+ * Admin No.: P2340739, P2340362
+ */
+
 package com.cleaningService.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.SQLException;
 import java.sql.ResultSet;
-import java.util.*;
+import java.sql.SQLException;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import com.cleaningService.model.Service;
 import com.cleaningService.util.DBConnection;
 
 public class ServiceDAO {
-	
-	// Method for retrieving service
+
+	/*
+	 * Retrieve all services.
+	 */
 	public List<Service> retrieveService() {
-		List<Service>services = new ArrayList();
-		String sql = "SELECT * FROM service ORDER BY service.id";
-		
-		try(Connection connection = DBConnection.getConnection();
-				PreparedStatement stmt = connection.prepareStatement(sql);
-			ResultSet rs = stmt.executeQuery()){
-			while(rs.next()) {
-				Service service = new Service(0, null, null, 0, 0, null);
-				service.setId(rs.getInt("id"));
-				service.setName(rs.getString("name"));
-				service.setDescription(rs.getString("description"));
-				service.setPrice(rs.getDouble("price"));
-				service.setCategory_id(rs.getInt("category_id"));
-				service.setImage(rs.getString("image"));
-				
+
+		List<Service> services =
+				new ArrayList<>();
+
+		String sql =
+				"SELECT id, name, description, price, " +
+				"category_id, image " +
+				"FROM service " +
+				"ORDER BY id";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql);
+
+			ResultSet resultSet =
+					statement.executeQuery()
+		) {
+
+			while (resultSet.next()) {
+
+				Service service =
+						new Service();
+
+				service.setId(
+						resultSet.getInt("id")
+				);
+
+				service.setName(
+						resultSet.getString("name")
+				);
+
+				service.setDescription(
+						resultSet.getString(
+								"description")
+				);
+
+				service.setPrice(
+						resultSet.getDouble("price")
+				);
+
+				service.setCategory_id(
+						resultSet.getInt(
+								"category_id")
+				);
+
+				service.setImage(
+						resultSet.getString("image")
+				);
+
 				services.add(service);
 			}
-		}catch(SQLException e) {
+
+		} catch (SQLException e) {
 			e.printStackTrace();
 		}
+
 		return services;
 	}
 
-	// Method for retrieving service by id
+	/*
+	 * Retrieve one service by ID.
+	 */
 	public Service retrieveServiceById(int id) {
-	    Service service = new Service();
-	    String sql = "SELECT * FROM service WHERE id = ?"; // Ensure column name is correct
 
-	    try (Connection connection = DBConnection.getConnection();
-	         PreparedStatement stmt = connection.prepareStatement(sql)) {
+		Service service = null;
 
-	        // Set the parameter for the query
-	        stmt.setInt(1, id);
+		String sql =
+				"SELECT id, name, description, price, " +
+				"category_id, image " +
+				"FROM service " +
+				"WHERE id = ?";
 
-	        // Execute the query
-	        ResultSet rs = stmt.executeQuery();
-	        
-	        if (rs.next()) {
-	            // Map the result set to the service object
-	            service.setId(rs.getInt("id"));
-	            service.setName(rs.getString("name"));
-	            service.setDescription(rs.getString("description"));
-	            service.setPrice(rs.getDouble("price"));
-	            service.setCategory_id(rs.getInt("category_id"));
-	        } else {
-	            // Handle case where service is not found
-	            System.out.println("No service found with ID " + id);
-	        }
+		try (
+			Connection connection =
+					DBConnection.getConnection();
 
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
-	    return service;
-	}
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
 
-	// Method for creating service
-	public boolean createService(Service service) {
-		boolean isServiceCreated = false;
-		String sql = "INSERT INTO service(name, description, price, category_id, image) VALUES (?, ?, ?, ?, ?)";
-		
-		try(Connection connection = DBConnection.getConnection();
-			PreparedStatement statement = connection.prepareStatement(sql)){
-			
-			statement.setString(1, service.getName());
-			statement.setString(2, service.getDescription());
-			statement.setDouble(3, service.getPrice());
-			statement.setInt(4, service.getCategory_id());
-			statement.setString(5, service.getImage());
-		
-			int rowsInserted = statement.executeUpdate();
-			if(rowsInserted > 0) {
-				isServiceCreated = true;
-			}
-		}catch(SQLException e){
-			e.printStackTrace();
-		}
-		return isServiceCreated;
-	}
-	
-	
-	
-	// Method for deleting service
-	public boolean deleteService(int id) {
-		boolean isDeleted = false;
-		
-		String sql = "DELETE FROM service WHERE id=?";
-		try(Connection connection = DBConnection.getConnection()){
-			PreparedStatement statement = connection.prepareStatement(sql);
 			statement.setInt(1, id);
-			
-			int result = statement.executeUpdate();
-			if(result > 0) {
-				isDeleted = true;
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				if (resultSet.next()) {
+
+					service =
+							new Service();
+
+					service.setId(
+							resultSet.getInt("id")
+					);
+
+					service.setName(
+							resultSet.getString("name")
+					);
+
+					service.setDescription(
+							resultSet.getString(
+									"description")
+					);
+
+					service.setPrice(
+							resultSet.getDouble("price")
+					);
+
+					service.setCategory_id(
+							resultSet.getInt(
+									"category_id")
+					);
+
+					service.setImage(
+							resultSet.getString("image")
+					);
+				}
 			}
-			
-		}catch(SQLException e) {
+
+		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		
-		return isDeleted;
+
+		return service;
 	}
-	
-	// Method for updating service
-	public boolean updateService(Service service){
-		boolean isUpdated = false;
-		String sql = "UPDATE service SET name = ?, description = ?, price = ?, category_id = ? WHERE id = ?";
-		try(Connection connection = DBConnection.getConnection();
-				PreparedStatement stmt = connection.prepareStatement(sql)){
-			stmt.setString(1, service.getName());
-			stmt.setString(2, service.getDescription());
-			stmt.setDouble(3, service.getPrice());
-			stmt.setInt(4, service.getCategory_id());
-			stmt.setInt(5, service.getId());
-			
-			int rowsAffected = stmt.executeUpdate();
-			
-			if(rowsAffected > 0) {
-				isUpdated = true;
+
+	/*
+	 * Retrieve services belonging to one category.
+	 */
+	public List<Service> retrieveServicesByCategory(
+			int categoryId) {
+
+		List<Service> services =
+				new ArrayList<>();
+
+		String sql =
+				"SELECT id, name, description, price, " +
+				"category_id, image " +
+				"FROM service " +
+				"WHERE category_id = ? " +
+				"ORDER BY id";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					categoryId
+			);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				while (resultSet.next()) {
+
+					Service service =
+							new Service();
+
+					service.setId(
+							resultSet.getInt("id")
+					);
+
+					service.setName(
+							resultSet.getString("name")
+					);
+
+					service.setDescription(
+							resultSet.getString(
+									"description")
+					);
+
+					service.setPrice(
+							resultSet.getDouble("price")
+					);
+
+					service.setCategory_id(
+							resultSet.getInt(
+									"category_id")
+					);
+
+					service.setImage(
+							resultSet.getString("image")
+					);
+
+					services.add(service);
+				}
 			}
-			
-		}catch(SQLException e) {
+
+		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		return isUpdated;
+
+		return services;
 	}
-	
-	
-	public boolean updateServicePhoto(int id, String image) {
-		boolean isUpdated = false;
-		String sql = "UPDATE service SET image=? WHERE id=?";
-		try(Connection connection = DBConnection.getConnection();
-				PreparedStatement stmt = connection.prepareStatement(sql)){
-			stmt.setString(1, image);
-			stmt.setInt(2, id);
-			
-			int rowsAffected = stmt.executeUpdate();
-			
-			if(rowsAffected > 0) {
-				isUpdated = true;
-			}
-			
-		}catch(SQLException e) {
+
+	/*
+	 * Create a new service.
+	 */
+	public boolean createService(Service service) {
+
+		String sql =
+				"INSERT INTO service " +
+				"(name, description, price, category_id, image) " +
+				"VALUES (?, ?, ?, ?, ?)";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setString(
+					1,
+					service.getName()
+			);
+
+			statement.setString(
+					2,
+					service.getDescription()
+			);
+
+			statement.setDouble(
+					3,
+					service.getPrice()
+			);
+
+			statement.setInt(
+					4,
+					service.getCategory_id()
+			);
+
+			statement.setString(
+					5,
+					service.getImage()
+			);
+
+			return statement.executeUpdate() > 0;
+
+		} catch (SQLException e) {
 			e.printStackTrace();
+			return false;
 		}
-		return isUpdated;
 	}
-	
-	//Method to retrieve the number of services offering
+
+	/*
+	 * Update service details without changing its image.
+	 */
+	public boolean updateService(Service service) {
+
+		String sql =
+				"UPDATE service " +
+				"SET name = ?, " +
+				"description = ?, " +
+				"price = ?, " +
+				"category_id = ? " +
+				"WHERE id = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setString(
+					1,
+					service.getName()
+			);
+
+			statement.setString(
+					2,
+					service.getDescription()
+			);
+
+			statement.setDouble(
+					3,
+					service.getPrice()
+			);
+
+			statement.setInt(
+					4,
+					service.getCategory_id()
+			);
+
+			statement.setInt(
+					5,
+					service.getId()
+			);
+
+			return statement.executeUpdate() > 0;
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/*
+	 * Update only a service image.
+	 */
+	public boolean updateServicePhoto(
+			int serviceId,
+			String image) {
+
+		String sql =
+				"UPDATE service " +
+				"SET image = ? " +
+				"WHERE id = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setString(
+					1,
+					image
+			);
+
+			statement.setInt(
+					2,
+					serviceId
+			);
+
+			return statement.executeUpdate() > 0;
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/*
+	 * Delete one service by ID.
+	 */
+	public boolean deleteService(int id) {
+
+		String sql =
+				"DELETE FROM service " +
+				"WHERE id = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					id
+			);
+
+			return statement.executeUpdate() > 0;
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	/*
+	 * Count all services.
+	 */
 	public int retrieveNumberOfServices() {
-	    int count = 0;
-	    String sql = "SELECT COUNT(id) AS serviceCount FROM service";
 
-	    try (Connection connection = DBConnection.getConnection();
-	         PreparedStatement stmt = connection.prepareStatement(sql);
-	         ResultSet resultSet = stmt.executeQuery()) {
+		int count = 0;
 
-	        if (resultSet.next()) {
-	            count = resultSet.getInt("serviceCount");
-	        }
-	    } catch (SQLException e) {
-	        e.printStackTrace();
-	    }
-	    return count;
+		String sql =
+				"SELECT COUNT(id) AS service_count " +
+				"FROM service";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql);
+
+			ResultSet resultSet =
+					statement.executeQuery()
+		) {
+
+			if (resultSet.next()) {
+
+				count =
+						resultSet.getInt(
+								"service_count"
+						);
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return count;
 	}
-
-
 }

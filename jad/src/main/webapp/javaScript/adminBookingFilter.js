@@ -517,7 +517,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         "td"
                     );
 
-                cell.colSpan = 13;
+                cell.colSpan = 14;
 
                 cell.className =
                     "empty-message";

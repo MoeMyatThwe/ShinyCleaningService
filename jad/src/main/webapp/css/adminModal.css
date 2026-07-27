@@ -1,0 +1,165 @@
+/*
+Reusable admin confirmation modal
+*/
+
+@charset "UTF-8";
+
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background-color: rgba(35, 24, 18, 0.55);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.admin-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.admin-modal {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+
+    color: #333;
+    background-color: #fffaf0;
+
+    border: 1px solid #d8c7b7;
+    border-radius: 12px;
+
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+
+    transform: translateY(15px) scale(0.97);
+
+    transition: transform 0.2s ease;
+}
+
+.admin-modal-overlay.show .admin-modal {
+    transform: translateY(0) scale(1);
+}
+
+.admin-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+
+    color: white;
+    background-color: #674636;
+
+    border-radius: 50%;
+
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.admin-modal h2 {
+    margin: 0 0 12px;
+
+    color: #674636;
+
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.admin-modal p {
+    margin: 0;
+
+    color: #655b55;
+
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.admin-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 26px;
+}
+
+.admin-modal-cancel,
+.admin-modal-confirm {
+    min-width: 120px;
+    padding: 11px 18px;
+
+    border-radius: 6px;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.admin-modal-cancel {
+    color: #674636;
+    background-color: white;
+
+    border: 1px solid #cdbdaf;
+}
+
+.admin-modal-cancel:hover {
+    background-color: #f3e8d8;
+    border-color: #674636;
+}
+
+.admin-modal-confirm {
+    color: white;
+    background-color: #674636;
+
+    border: 1px solid #674636;
+}
+
+.admin-modal-confirm:hover {
+    background-color: #835945;
+    border-color: #835945;
+
+    transform: translateY(-1px);
+}
+
+body.admin-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 500px) {
+    .admin-modal {
+        padding: 24px 18px;
+    }
+
+    .admin-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-modal-cancel,
+    .admin-modal-confirm {
+        width: 100%;
+    }
+}

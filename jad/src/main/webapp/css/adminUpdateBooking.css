@@ -1,0 +1,384 @@
+/*
+JAD-CA1
+Class-DIT/FT/2A/23
+Student Name: Thiri Lae Win, Moe Myat Thwe
+Admin No.: P2340739, P2340362
+*/
+
+@charset "UTF-8";
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#fff8e1;
+    font-family:Arial,sans-serif;
+    color:#333;
+}
+
+/* ===========================
+   PAGE
+=========================== */
+
+.update-booking-content{
+    max-width:1100px;
+    margin:0 auto;
+    padding:120px 30px 60px;
+}
+
+.page-heading{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.page-heading h1{
+    color:#674636;
+    font-size:2.4rem;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.page-heading p{
+    color:#666;
+    font-size:1rem;
+}
+
+/* ===========================
+   BACK BUTTON
+=========================== */
+
+.back-button{
+    position:absolute;
+    top:95px;
+    left:30px;
+
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:10px 16px;
+
+    background:white;
+    border:1px solid #cdbdaf;
+    border-radius:7px;
+
+    color:#674636;
+    text-decoration:none;
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+.back-button:hover{
+    background:#674636;
+    color:white;
+}
+
+/* ===========================
+   ERROR
+=========================== */
+
+.booking-message{
+    margin-bottom:25px;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.error-message{
+    background:#fde2e2;
+    color:#9b3030;
+    border:1px solid #efb8b8;
+}
+
+/* ===========================
+   SUMMARY
+=========================== */
+
+.booking-summary{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+    margin-bottom:30px;
+}
+
+.summary-item{
+
+    background:white;
+
+    border-radius:10px;
+
+    border:1px solid #e5ddd5;
+
+    padding:20px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.summary-item span{
+
+    display:block;
+
+    color:#888;
+
+    font-size:.85rem;
+
+    margin-bottom:8px;
+}
+
+.summary-item strong{
+
+    display:block;
+
+    color:#674636;
+
+    font-size:1.2rem;
+
+    margin-bottom:5px;
+}
+
+.summary-item small{
+    color:#666;
+    word-break:break-word;
+}
+
+/* ===========================
+   FORM CARD
+=========================== */
+
+.form-card{
+
+    background:white;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+
+    padding:35px;
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+.booking-form{
+    width:100%;
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:22px;
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.full-width{
+
+    grid-column:1/-1;
+}
+
+.form-group label{
+
+    color:#674636;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+    font-size:.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+
+    padding:12px 14px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    background:white;
+
+    font-size:.95rem;
+
+    font-family:Arial,sans-serif;
+
+    transition:.2s;
+}
+
+.form-group textarea{
+
+    resize:vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+    outline:none;
+
+    border-color:#674636;
+
+    box-shadow:0 0 0 3px rgba(103,70,54,.15);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.form-actions{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:15px;
+}
+
+.cancel-button{
+
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-width:140px;
+
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    border:1px solid #cdbdaf;
+
+    background:white;
+
+    color:#674636;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+.cancel-button:hover{
+
+    background:#f5ede5;
+}
+
+.submit-button{
+
+    min-width:180px;
+
+    padding:12px 20px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#674636;
+
+    color:white;
+
+    font-size:.95rem;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.submit-button:hover{
+
+    background:#835945;
+}
+
+/* ===========================
+   INPUT PLACEHOLDER
+=========================== */
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#999;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+    .booking-summary{
+
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .back-button{
+
+        position:static;
+
+        margin:100px 20px 20px;
+
+        display:inline-flex;
+    }
+
+    .update-booking-content{
+
+        padding:30px 20px 50px;
+    }
+}
+
+@media(max-width:600px){
+
+    .form-card{
+
+        padding:22px;
+    }
+
+    .form-actions{
+
+        flex-direction:column;
+    }
+
+    .submit-button,
+    .cancel-button{
+
+        width:100%;
+    }
+
+    .page-heading h1{
+
+        font-size:2rem;
+    }
+}

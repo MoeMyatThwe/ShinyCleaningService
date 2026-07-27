@@ -1,45 +1,114 @@
-<%-- 
+<%--  
     JAD-CA1
     Class-DIT/FT/2A/23
     Student Name: Moe Myat Thwe
     Admin No.: P2340362
 --%>
-<%@ include file="check.jsp" %>
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="java.sql.*, com.cleaningService.util.DBConnection" %>
+
+<%@ page language="java"
+	contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"
+	session="true"%>
+
+<%@ page import="com.cleaningService.dao.FeedbackDAO"%>
+
 <%
-    // Retrieve userId from the session
-    Integer userId = (Integer) session.getAttribute("userId");
+Integer loggedInUserId =
+		(Integer) session.getAttribute(
+				"userId"
+		);
 
-    // If userId is null, the user is not logged in
-    if (userId == null) {
-        out.println("<p style='color:red;'>Please log in to delete feedback.</p>");
-        return;
-    }
+if (loggedInUserId == null) {
 
-    // Retrieve feedbackId from the request
-    String feedbackId = request.getParameter("feedbackId");
+	response.sendRedirect(
+			request.getContextPath()
+			+ "/jsp/login.jsp"
+	);
 
-    if (feedbackId == null || feedbackId.isEmpty()) {
-        out.println("<p style='color:red;'>Invalid request. Feedback ID is missing.</p>");
-        return;
-    }
+	return;
+}
 
-    // Perform the deletion in the database
-    try (Connection conn = DBConnection.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(
-                 "DELETE FROM feedback WHERE feedback_id = ? AND user_id = ?")) {
-        stmt.setInt(1, Integer.parseInt(feedbackId));
-        stmt.setInt(2, userId);
+if (!"POST".equalsIgnoreCase(
+		request.getMethod())) {
 
-        int rowsDeleted = stmt.executeUpdate();
-        if (rowsDeleted > 0) {
-            // Redirect to "Your Feedback" page after successful deletion
-            response.sendRedirect("yourFeedback.jsp");
-        } else {
-            out.println("<p style='color:red;'>Error deleting feedback or you do not have permission to delete this feedback.</p>");
-        }
-    } catch (SQLException e) {
-        out.println("<p style='color:red;'>Error: " + e.getMessage() + "</p>");
-    }
+	response.sendRedirect(
+			request.getContextPath()
+			+ "/jsp/yourFeedback.jsp"
+	);
+
+	return;
+}
+
+String feedbackIdText =
+		request.getParameter(
+				"feedbackId"
+		);
+
+if (feedbackIdText == null
+		|| feedbackIdText.trim().isEmpty()) {
+
+	session.setAttribute(
+			"feedbackErrorMessage",
+			"The feedback ID is missing."
+	);
+
+	response.sendRedirect(
+			request.getContextPath()
+			+ "/jsp/yourFeedback.jsp"
+	);
+
+	return;
+}
+
+try {
+	int feedbackId =
+			Integer.parseInt(
+					feedbackIdText.trim()
+			);
+
+	FeedbackDAO feedbackDAO =
+			new FeedbackDAO();
+
+	boolean deleted =
+			feedbackDAO.deleteFeedback(
+					feedbackId,
+					loggedInUserId
+			);
+
+	if (deleted) {
+
+		session.setAttribute(
+				"feedbackSuccessMessage",
+				"Your feedback was deleted successfully."
+		);
+
+	} else {
+
+		session.setAttribute(
+				"feedbackErrorMessage",
+				"The feedback could not be deleted, or you do not have permission to delete it."
+		);
+	}
+
+} catch (NumberFormatException e) {
+
+	session.setAttribute(
+			"feedbackErrorMessage",
+			"The feedback ID is invalid."
+	);
+
+} catch (Exception e) {
+
+	e.printStackTrace();
+
+	session.setAttribute(
+			"feedbackErrorMessage",
+			"An error occurred while deleting the feedback."
+	);
+}
+
+response.sendRedirect(
+		request.getContextPath()
+		+ "/jsp/yourFeedback.jsp"
+);
 %>

@@ -1,36 +1,342 @@
-/*     JAD-CA1
+/*
+JAD-CA1
 Class-DIT/FT/2A/23
-Student Name: Thiri Lae Win
-Admin No.: P2340739 */
-
+Student Name: Thiri Lae Win, Moe Myat Thwe
+Admin No.: P2340739, P2340362
+*/
 
 @charset "UTF-8";
 
-.popup {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 50%;
-    background: #fff;
-    padding: 20px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.popup img {
-    width: 100px;
-    height: 100px;
-    margin: 10px;
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #fff8e1;
+}
+
+.update-photo-content {
+    width: 100%;
+    padding: 120px 30px 50px;
+}
+
+.page-heading {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.page-heading h1 {
+    margin-bottom: 10px;
+    color: #6b4226;
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.page-heading p {
+    color: #6b625d;
+    font-size: 1rem;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 9px rgba(0, 0, 0, 0.1);
+}
+
+.service-information {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.service-information h2 {
+    margin-bottom: 8px;
+    color: #674636;
+    font-size: 1.5rem;
+}
+
+.service-information p {
+    color: #6b625d;
+    line-height: 1.5;
+}
+
+.image-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.image-panel {
+    min-width: 0;
+    padding: 18px;
+    background-color: #fffaf0;
+    border: 1px solid #e4d8ca;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.image-panel h3 {
+    margin-bottom: 14px;
+    color: #674636;
+    font-size: 1rem;
+}
+
+.service-image {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.new-image-preview {
+    display: none;
+}
+
+.new-image-preview.show {
+    display: block;
+}
+
+.empty-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 280px;
+    padding: 20px;
+    color: #888;
+    background-color: white;
+    border: 2px dashed #d7c6b8;
+    border-radius: 7px;
+    font-size: 0.92rem;
+    font-style: italic;
+}
+
+.empty-preview.hide {
+    display: none;
+}
+
+.update-photo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #674636;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.file-upload-area {
+    padding: 14px;
+    background-color: #fffaf0;
+    border: 1px dashed #cdbdaf;
+    border-radius: 7px;
+}
+
+.form-group input[type="file"] {
+    width: 100%;
+    color: #444;
+    font-family: Arial, sans-serif;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 10px 15px;
+    color: white;
+    background-color: #674636;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
     cursor: pointer;
 }
-.overlay {
+
+.form-group input[type="file"]::file-selector-button:hover {
+    background-color: #835945;
+}
+
+.field-help {
+    color: #777;
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+.client-validation-message {
     display: none;
+    padding: 11px 13px;
+    color: #9b3030;
+    background-color: #fde2e2;
+    border: 1px solid #efb8b8;
+    border-radius: 6px;
+    font-size: 0.88rem;
+}
+
+.client-validation-message.show {
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-cancel,
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 145px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    color: #674636;
+    background-color: white;
+    border: 1px solid #cdbdaf;
+}
+
+.btn-cancel:hover {
+    background-color: #f3e8d8;
+}
+
+.btn-submit {
+    color: white;
+    background-color: #674636;
+    border: 1px solid #674636;
+}
+
+.btn-submit:hover {
+    background-color: #835945;
+    border-color: #835945;
+}
+
+.back-to-services-button {
     position: fixed;
-    top: 0;
-    left: 0;
+    top: 115px;
+    left: 25px;
+    z-index: 500;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    color: white;
+    background-color: #674636;
+    border: 1px solid #674636;
+    border-radius: 6px;
+
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.back-to-services-button:hover {
+    color: white;
+    background-color: #835945;
+    border-color: #835945;
+}
+
+.message {
     width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
+    max-width: 900px;
+    margin: 0 auto 20px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.error-message {
+    color: #9b3030;
+    background-color: #fde2e2;
+    border: 1px solid #efb8b8;
+}
+
+@media (max-width: 900px) {
+    .update-photo-content {
+        padding: 110px 20px 40px;
+    }
+
+    .page-heading h1 {
+        font-size: 2.2rem;
+    }
+
+    .back-to-services-button {
+        top: 105px;
+        left: 18px;
+    }
+
+    .service-image,
+    .empty-preview {
+        height: 230px;
+    }
+}
+
+@media (max-width: 650px) {
+    .back-to-services-button {
+        position: static;
+        width: fit-content;
+        margin: 95px 15px 0;
+    }
+
+    .update-photo-content {
+        padding: 25px 15px 35px;
+    }
+
+    .page-heading h1 {
+        font-size: 2rem;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    .image-section {
+        grid-template-columns: 1fr;
+    }
+
+    .service-image,
+    .empty-preview {
+        height: 240px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        width: 100%;
+    }
 }

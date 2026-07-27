@@ -1,74 +1,147 @@
-<%-- 
-    JAD-CA1
-    Class-DIT/FT/2A/23
-    Student Name: Thiri Lae Win
-    Admin No.: P2340739
+<%--
+JAD-CA1
+Class-DIT/FT/2A/23
+Student Name: Thiri Lae Win, Moe Myat Thwe
+Admin No.: P2340739, P2340362
+--%>
 
+<%@ page language="java"
+	contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"
+	session="true"%>
 
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-    
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
-</head>
-<body>
 <%
-    // Invalidating the session to log the user out
-    if (session != null) {
-        session.invalidate(); // Invalidate the session to log out the user
-    }
+if ("POST".equalsIgnoreCase(
+		request.getMethod())) {
 
-    // Redirect to the login page or home page after logging out
-    response.sendRedirect("login.jsp");  
-    
-    Cookie[] cookies = request.getCookies();
-    if (cookies != null) {
-        for (Cookie cookie : cookies) {
-            if (cookie.getName().equals("userId")) {
-                cookie.setMaxAge(0); // Expire the cookie
-                response.addCookie(cookie);
-            }
-        }
-    }
+	if (session != null) {
+		session.invalidate();
+	}
 
-    // Redirect to home page
-    response.sendRedirect("home.jsp");
+	Cookie[] cookies =
+			request.getCookies();
+
+	if (cookies != null) {
+
+		for (Cookie cookie : cookies) {
+
+			if ("userId".equals(
+					cookie.getName())) {
+
+				cookie.setValue("");
+				cookie.setMaxAge(0);
+
+				cookie.setPath(
+						request.getContextPath()
+								.isEmpty()
+						? "/"
+						: request.getContextPath());
+
+				response.addCookie(cookie);
+			}
+		}
+	}
+
+	response.sendRedirect(
+			request.getContextPath()
+			+ "/jsp/home.jsp");
+
+	return;
+}
+
+String previousPage =
+		request.getHeader("Referer");
+
+if (previousPage == null
+		|| previousPage.trim().isEmpty()
+		|| previousPage.contains(
+				"/logout.jsp")) {
+
+	previousPage =
+			request.getContextPath()
+			+ "/jsp/home.jsp";
+}
 %>
-</body>
-</html> --%>
-
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>Logout</title>
+	<meta charset="UTF-8">
+
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0">
+
+	<title>Logout | Shiny</title>
+
+	<link rel="stylesheet"
+		href="<%=request.getContextPath()%>/css/authModal.css?v=1">
+
+	<style>
+		html,
+		body {
+			width: 100%;
+			min-height: 100%;
+			margin: 0;
+		}
+
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #fff8e1;
+		}
+	</style>
 </head>
+
 <body>
-<%
-    // Check if the session exists, then invalidate it to log out the user
-    if (session != null) {
-        session.invalidate();
-    }
 
-    // Remove the "userId" cookie if it exists
-    Cookie[] cookies = request.getCookies();
-    if (cookies != null) {
-        for (Cookie cookie : cookies) {
-            if ("userId".equals(cookie.getName())) {
-                cookie.setMaxAge(0); // Expire the cookie immediately
-                response.addCookie(cookie);
-            }
-        }
-    }
+	<div
+		class="auth-modal-overlay"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="logoutModalTitle">
 
-    // Redirect to the login page after logging out
-    response.sendRedirect("login.jsp");  
-%>
+		<div class="auth-modal">
+
+			<div class="auth-modal-icon warning">
+				?
+			</div>
+
+			<h2 id="logoutModalTitle">
+				Log Out of Shiny?
+			</h2>
+
+			<p>
+				You will need to enter your login details again
+				to access your account.
+			</p>
+
+			<div class="auth-modal-actions">
+
+				<a
+					href="<%=previousPage%>"
+					class="auth-modal-button secondary">
+
+					Cancel
+
+				</a>
+
+				<form method="post">
+
+					<button
+						type="submit"
+						class="auth-modal-button">
+
+						Logout
+
+					</button>
+
+				</form>
+
+			</div>
+
+		</div>
+
+	</div>
+
 </body>
 </html>

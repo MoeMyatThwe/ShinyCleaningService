@@ -1,15 +1,16 @@
-
 package com.cleaningService.model;
 
 public class Booking {
 
 	private int id;
 	private int userId;
-	
+	private int serviceId;
+	private int categoryId;
+
 	private String customerName;
 	private String customerEmail;
 	private String customerPhone;
-	
+
 	private String serviceName;
 	private String categoryName;
 
@@ -24,7 +25,7 @@ public class Booking {
 	private double totalPrice;
 
 	/*
-	 * Use Integer instead of int because cleaner_id can be NULL.
+	 * Integer is used because cleaner_id may be NULL.
 	 */
 	private Integer cleanerId;
 
@@ -32,14 +33,27 @@ public class Booking {
 
 	}
 
-	public Booking(int id, int userId, String customerName,
-			String serviceName, String categoryName,
-			String specialRequest, String serviceAddress,
-			int duration, String date, String time,
-			String status, double totalPrice, Integer cleanerId) {
+	public Booking(
+			int id,
+			int userId,
+			int serviceId,
+			int categoryId,
+			String customerName,
+			String serviceName,
+			String categoryName,
+			String specialRequest,
+			String serviceAddress,
+			int duration,
+			String date,
+			String time,
+			String status,
+			double totalPrice,
+			Integer cleanerId) {
 
 		this.id = id;
 		this.userId = userId;
+		this.serviceId = serviceId;
+		this.categoryId = categoryId;
 		this.customerName = customerName;
 		this.serviceName = serviceName;
 		this.categoryName = categoryName;
@@ -68,7 +82,31 @@ public class Booking {
 	public void setUserId(int userId) {
 		this.userId = userId;
 	}
-	
+
+	public int getServiceId() {
+		return serviceId;
+	}
+
+	public void setServiceId(int serviceId) {
+		this.serviceId = serviceId;
+	}
+
+	public int getCategoryId() {
+		return categoryId;
+	}
+
+	public void setCategoryId(int categoryId) {
+		this.categoryId = categoryId;
+	}
+
+	public String getCustomerName() {
+		return customerName;
+	}
+
+	public void setCustomerName(String customerName) {
+		this.customerName = customerName;
+	}
+
 	public String getCustomerEmail() {
 		return customerEmail;
 	}
@@ -83,14 +121,6 @@ public class Booking {
 
 	public void setCustomerPhone(String customerPhone) {
 		this.customerPhone = customerPhone;
-	}
-
-	public String getCustomerName() {
-		return customerName;
-	}
-
-	public void setCustomerName(String customerName) {
-		this.customerName = customerName;
 	}
 
 	public String getServiceName() {

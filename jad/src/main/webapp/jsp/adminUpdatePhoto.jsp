@@ -1,194 +1,405 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="com.cleaningService.dao.ServiceDAO" %>
-<%@ page import="com.cleaningService.model.Service" %>
-<%@ include file="authCheck.jsp" %>
-<%@ include file="adminNavbar.jsp" %>
+<%-- 
+    JAD-CA1
+    Class-DIT/FT/2A/23
+    Student Name: Thiri Lae Win, Moe Myat Thwe
+    Admin No.: P2340739, P2340362
+--%>
+
+<%@ page language="java"
+	contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+
+<%@ page import="com.cleaningService.dao.ServiceDAO"%>
+<%@ page import="com.cleaningService.model.Service"%>
+
+<%@ include file="authCheck.jsp"%>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Update Service Photo</title>
-    <style>
-        /* Basic body and container styling */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7fc;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+	<meta charset="UTF-8">
 
-        /* Card container style */
-        .card {
-            background-color: white;
-            width: 400px;
-            padding: 20px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            text-align: center;
-        }
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0">
 
-        h2 {
-            color: #333;
-            margin-bottom: 20px;
-        }
+	<title>Update Service Image</title>
 
-        label {
-            font-size: 16px;
-            color: #555;
-            display: block;
-            margin-bottom: 10px;
-            text-align: left;
-        }
-
-        input[type="text"], button {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-        }
-
-        button {
-            background-color: #4CAF50;
-            color: white;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #45a049;
-        }
-
-        /* Styling for the popup */
-        .popup {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #fff;
-            padding: 20px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-            z-index: 1000;
-            border-radius: 8px;
-            width: 300px;
-            text-align: center;
-        }
-
-        .popup img {
-            width: 100px;
-            height: 100px;
-            margin: 10px;
-            cursor: pointer;
-        }
-
-        .overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 999;
-        }
-
-        .popup button {
-            background-color: #dc3545;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            padding: 10px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .popup button:hover {
-            background-color: #c82333;
-        }
-
-        /* Image preview styling */
-        #selectedImage {
-            display: none;
-            max-width: 100%;
-            height: auto;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-    </style>
+	<link rel="stylesheet"
+		href="<%=request.getContextPath()%>/css/adminUpdatePhoto.css?v=1">
 </head>
+
 <body>
-    <!-- Card containing the form -->
-    <div class="card">
-        <h2>Update Service Photo</h2>
 
-        <!-- Image preview -->
-        <img id="selectedImage" src="#" alt="Selected Image" />
+	<%@ include file="adminNavbar.jsp"%>
 
-        <form id="updateForm" method="POST" action="<%=request.getContextPath() %>/updatePhoto">
-            <!-- Hidden input field with serviceId retrieved from the session -->
-            <input type="hidden" name="serviceId" value="<%= request.getParameter("serviceId") %>">
-            <button type="button" onclick="showPopup()">Choose Photo</button>
-            <input type="text" id="photoInput" name="photo" readonly><br><br>
-            <input type="submit" value="Update Photo">
-        </form>
-    </div>
+	<%
+	String serviceIdText =
+			request.getParameter("serviceId");
 
-    <!-- Popup for selecting an image -->
-    <div class="overlay" id="overlay"></div>
-    <div class="popup" id="popup">
-        <h3>Select a Photo</h3>
-        <div id="gallery"></div>
-        <button onclick="closePopup()">Cancel</button>
-    </div>
+	Service service = null;
+	String pageError = null;
 
-    <script>
-    const contextPath = '<%= request.getContextPath() %>';
+	if (serviceIdText == null
+			|| serviceIdText.trim().isEmpty()) {
 
-        function showPopup() {
-            fetch(contextPath+'/updatePhoto', {
-                method: 'GET'
-            })
-            .then(response => response.json())
-            .then(data => {
-                const galleryDiv = document.getElementById('gallery');
-                galleryDiv.innerHTML = '';
-                data.forEach(imagePath => {
-                    const imgElement = document.createElement('img');
-                    imgElement.src = contextPath+imagePath;
-                    imgElement.style.cursor = 'pointer';
-                    imgElement.onclick = function () {
-                        selectPhoto(imagePath);
-                    };
-                    galleryDiv.appendChild(imgElement);
-                });
+		pageError =
+				"No service was selected.";
 
-                document.getElementById('popup').style.display = 'block';
-                document.getElementById('overlay').style.display = 'block';
-            })
-            .catch(error => console.error('Error loading images:', error));
-        }
+	} else {
 
-        function closePopup() {
-            document.getElementById('popup').style.display = 'none';
-            document.getElementById('overlay').style.display = 'none';
-        }
+		try {
+			int serviceId =
+					Integer.parseInt(serviceIdText);
 
-        function selectPhoto(imagePath) {
-            document.getElementById('photoInput').value = imagePath;
+			ServiceDAO serviceDAO =
+					new ServiceDAO();
 
-            const selectedImage = document.getElementById('selectedImage');
-            selectedImage.src = imagePath;
-            selectedImage.style.display = 'block'; 
+			service =
+					serviceDAO.retrieveServiceById(
+							serviceId
+					);
 
-            closePopup();
-        }
-    </script>
+			if (service == null) {
+				pageError =
+						"The selected service could not be found.";
+			}
+
+		} catch (NumberFormatException e) {
+
+			pageError =
+					"The service ID is invalid.";
+		}
+	}
+
+	String errorMessage =
+			(String) request.getAttribute(
+					"errorMessage");
+
+	if (errorMessage != null
+			&& !errorMessage.trim().isEmpty()) {
+
+		pageError = errorMessage;
+	}
+	%>
+
+	<a
+		href="<%=request.getContextPath()%>/jsp/adminRetrieveServices.jsp"
+		class="back-to-services-button">
+
+		<span aria-hidden="true">&larr;</span>
+
+		Back to Services
+
+	</a>
+
+	<main class="update-photo-content">
+
+		<section class="page-heading">
+
+			<h1>Update Service Image</h1>
+
+			<p>
+				View the existing image and upload a replacement
+			</p>
+
+		</section>
+
+		<%
+		if (pageError != null) {
+		%>
+
+		<div class="message error-message">
+			<%=pageError%>
+		</div>
+
+		<%
+		}
+		%>
+
+		<%
+		if (service != null) {
+
+			String currentImagePath =
+					service.getImage();
+
+			String currentImageUrl;
+
+			if (currentImagePath == null
+					|| currentImagePath.trim().isEmpty()) {
+
+				currentImageUrl =
+						request.getContextPath()
+						+ "/gallery/default-image.jpg";
+
+			} else {
+
+				currentImageUrl =
+						request.getContextPath()
+						+ "/"
+						+ currentImagePath;
+			}
+		%>
+
+		<section class="form-card">
+
+			<div class="service-information">
+
+				<h2>
+					<%=service.getName()%>
+				</h2>
+
+				<p>
+					Select a new image below to replace the current one.
+				</p>
+
+			</div>
+
+			<div class="image-section">
+
+				<div class="image-panel">
+
+					<h3>Current Image</h3>
+
+					<img
+						src="<%=currentImageUrl%>"
+						alt="Current image for <%=service.getName()%>"
+						class="service-image">
+
+				</div>
+
+				<div
+					id="newImagePanel"
+					class="image-panel new-image-panel">
+
+					<h3>New Image Preview</h3>
+
+					<div
+						id="emptyPreview"
+						class="empty-preview">
+
+						No new image selected
+
+					</div>
+
+					<img
+						id="newImagePreview"
+						class="service-image new-image-preview"
+						alt="New service image preview">
+
+				</div>
+
+			</div>
+
+			<form
+				id="updatePhotoForm"
+				method="post"
+				action="<%=request.getContextPath()%>/UpdatePhotoServlet"
+				enctype="multipart/form-data"
+				class="update-photo-form">
+
+				<input
+					type="hidden"
+					name="serviceId"
+					value="<%=service.getId()%>">
+
+				<div class="form-group">
+
+					<label for="serviceImage">
+						Choose New Image
+					</label>
+
+					<div class="file-upload-area">
+
+						<input
+							type="file"
+							id="serviceImage"
+							name="serviceImage"
+							accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+							required>
+
+					</div>
+
+					<p class="field-help">
+						Accepted formats: JPG, JPEG, PNG and WebP.
+						Maximum file size: 5 MB.
+					</p>
+
+					<p
+						id="clientValidationMessage"
+						class="client-validation-message"
+						aria-live="polite">
+					</p>
+
+				</div>
+
+				<div class="form-actions">
+
+					<a
+						href="<%=request.getContextPath()%>/jsp/adminRetrieveServices.jsp"
+						class="btn-cancel">
+
+						Cancel
+
+					</a>
+
+					<button
+						type="submit"
+						class="btn-submit">
+
+						Update Image
+
+					</button>
+
+				</div>
+
+			</form>
+
+		</section>
+
+		<%
+		}
+		%>
+
+	</main>
+
+	<script>
+		const imageInput =
+			document.getElementById("serviceImage");
+
+		const previewImage =
+			document.getElementById("newImagePreview");
+
+		const emptyPreview =
+			document.getElementById("emptyPreview");
+
+		const validationMessage =
+			document.getElementById(
+				"clientValidationMessage"
+			);
+
+		const updatePhotoForm =
+			document.getElementById(
+				"updatePhotoForm"
+			);
+
+		let previewUrl = null;
+		let selectedImageIsValid = false;
+
+		function clearPreview() {
+
+			if (previewUrl !== null) {
+				URL.revokeObjectURL(previewUrl);
+				previewUrl = null;
+			}
+
+			previewImage.removeAttribute("src");
+			previewImage.classList.remove("show");
+			emptyPreview.classList.remove("hide");
+
+			selectedImageIsValid = false;
+		}
+
+		function showValidationMessage(message) {
+
+			validationMessage.textContent = message;
+			validationMessage.classList.add("show");
+		}
+
+		function clearValidationMessage() {
+
+			validationMessage.textContent = "";
+			validationMessage.classList.remove("show");
+		}
+
+		if (imageInput) {
+
+			imageInput.addEventListener(
+				"change",
+				function () {
+
+					clearPreview();
+					clearValidationMessage();
+
+					const selectedFile =
+						imageInput.files[0];
+
+					if (!selectedFile) {
+						return;
+					}
+
+					const allowedTypes = [
+						"image/jpeg",
+						"image/png",
+						"image/webp"
+					];
+
+					if (!allowedTypes.includes(
+							selectedFile.type)) {
+
+						showValidationMessage(
+							"Please choose a JPG, JPEG, PNG or WebP image."
+						);
+
+						imageInput.value = "";
+						return;
+					}
+
+					const maximumSize =
+						5 * 1024 * 1024;
+
+					if (selectedFile.size > maximumSize) {
+
+						showValidationMessage(
+							"The selected image must be 5 MB or smaller."
+						);
+
+						imageInput.value = "";
+						return;
+					}
+
+					previewUrl =
+						URL.createObjectURL(
+							selectedFile
+						);
+
+					previewImage.src = previewUrl;
+					previewImage.classList.add("show");
+					emptyPreview.classList.add("hide");
+
+					selectedImageIsValid = true;
+				}
+			);
+		}
+
+		if (updatePhotoForm) {
+
+			updatePhotoForm.addEventListener(
+				"submit",
+				function (event) {
+
+					if (!selectedImageIsValid) {
+
+						event.preventDefault();
+
+						showValidationMessage(
+							"Please select a valid new service image."
+						);
+					}
+				}
+			);
+		}
+
+		window.addEventListener(
+			"beforeunload",
+			function () {
+
+				if (previewUrl !== null) {
+					URL.revokeObjectURL(previewUrl);
+				}
+			}
+		);
+	</script>
+
 </body>
 </html>

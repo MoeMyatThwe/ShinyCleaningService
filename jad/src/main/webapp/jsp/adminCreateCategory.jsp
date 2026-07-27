@@ -1,138 +1,306 @@
-<%-- 
+<%--  
     JAD-CA1
     Class-DIT/FT/2A/23
-    Student Name: Thiri Lae Win
-    Admin No.: P2340739
+    Student Name: Thiri Lae Win, Moe Myat Thwe
+    Admin No.: P2340739, P2340362
 --%>
 
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java"
+	contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
 
-<%@ page import="java.sql.*" %>
-<%@ page import="com.cleaningService.util.DBConnection" %>
-<%@ page import="com.cleaningService.dao.CategoryDAO" %>
-<%@ page import="com.cleaningService.model.Category" %>
-<%-- <%@ include file="authCheck.jsp" %> --%>
-<%@ include file="adminNavbar.jsp" %>
+<%@ include file="authCheck.jsp"%>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Create New Category testing</title>
-    <style>
-        /* Basic CSS to create a card layout */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f7fc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+	<meta charset="UTF-8">
 
-        .card {
-            background-color: #ffffff;
-            padding: 20px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            width: 400px;
-            text-align: center;
-        }
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0">
 
-        h2 {
-            color: #333;
-            font-size: 24px;
-        }
+	<title>Create New Category</title>
 
-        label {
-            font-size: 16px;
-            color: #555;
-            margin-bottom: 10px;
-            display: block;
-            text-align: left;
-            width: 100%;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-            box-sizing: border-box; /* Ensures padding is included in the width */
-        }
-
-        input[type="submit"] {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            width: 100%; /* Make the submit button span the full width */
-            box-sizing: border-box; /* Ensures padding is included in the width */
-        }
-
-        input[type="submit"]:hover {
-            background-color: #45a049;
-        }
-
-        .message {
-            margin-top: 20px;
-            font-size: 16px;
-            color: #333;
-        }
-
-        .error {
-            color: red;
-        }
-
-        .success {
-            color: green;
-        }
-    </style>
+	<link rel="stylesheet"
+		href="<%=request.getContextPath()%>/css/adminCreateCategory.css?v=1">
 </head>
+
 <body>
 
-    <div class="card">
-        <h2>Create New Category</h2>
+	<%@ include file="adminNavbar.jsp"%>
 
-        <!-- Form for creating a new category -->
-        <form method="POST">
-            <label for="categoryName">Category Name:</label>
-            <input type="text" id="categoryName" name="categoryName" required>
-            <br><br>
-            <input type="submit" value="Create Category">
-        </form>
+	<%
+	String errorMessage =
+			(String) request.getAttribute(
+					"errorMessage");
 
-        <%
-            if ("POST".equalsIgnoreCase(request.getMethod())) {
-                try {
-                    String categoryName = request.getParameter("categoryName");
-                    CategoryDAO categoryDAO = new CategoryDAO();
-                    boolean isCreated = categoryDAO.createCategory(categoryName);
+	String previousCategoryName =
+			request.getAttribute(
+					"previousCategoryName") == null
+			? ""
+			: request.getAttribute(
+					"previousCategoryName")
+					.toString();
 
-                    if (isCreated) {
-                        out.println("<p class='message success'>Category created successfully!</p>");
-                        %>
-                        
-                        <%
-                    } else {
-                        out.println("<p class='message error'>Failed to create category. Please try again.</p>");
-                        out.println("<p><a href='adminRetrieveAllCategorie.jsp'>Go back to All Categories</a></p>");
+	String previousDescription =
+			request.getAttribute(
+					"previousDescription") == null
+			? ""
+			: request.getAttribute(
+					"previousDescription")
+					.toString();
+	%>
 
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    out.println("<p class='message error'>Error occurred while creating the category.</p>");
-                }
-            }
-        %>
+	<main class="create-category-content">
 
-    </div>
+		<section class="page-heading">
+
+			<h1>Create New Category</h1>
+
+			<p>
+				Add a category that customers can browse
+			</p>
+
+		</section>
+
+		<%
+		if (errorMessage != null
+				&& !errorMessage.trim().isEmpty()) {
+		%>
+
+		<div class="message error-message">
+			<%=errorMessage%>
+		</div>
+
+		<%
+		}
+		%>
+
+		<section class="form-card">
+
+			<form
+				method="post"
+				action="<%=request.getContextPath()%>/CreateCategoryServlet"
+				enctype="multipart/form-data"
+				class="category-form">
+
+				<div class="form-group">
+
+					<label for="categoryName">
+						Category Name
+					</label>
+
+					<input
+						type="text"
+						id="categoryName"
+						name="categoryName"
+						value="<%=previousCategoryName%>"
+						placeholder="Example: Home Cleaning"
+						maxlength="100"
+						required>
+
+				</div>
+
+				<div class="form-group">
+
+					<label for="categoryDescription">
+						Category Description
+					</label>
+
+					<textarea
+						id="categoryDescription"
+						name="categoryDescription"
+						rows="5"
+						placeholder="Describe this cleaning category"
+						required><%=previousDescription%></textarea>
+
+				</div>
+
+				<div class="form-group">
+
+					<label for="categoryImage">
+						Category Image
+					</label>
+
+					<div class="file-upload-area">
+
+						<input
+							type="file"
+							id="categoryImage"
+							name="categoryImage"
+							accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+							required>
+
+					</div>
+
+					<p class="field-help">
+						Upload a JPG, JPEG, PNG or WebP image.
+						Maximum file size: 5 MB.
+					</p>
+
+					<div
+						id="imagePreviewContainer"
+						class="image-preview-container">
+
+						<img
+							id="imagePreview"
+							class="image-preview"
+							alt="Selected category image preview">
+
+						<button
+							type="button"
+							id="removeImageButton"
+							class="remove-image-button">
+
+							Remove Image
+
+						</button>
+
+					</div>
+
+				</div>
+
+				<div class="form-actions">
+
+					<a
+						href="<%=request.getContextPath()%>/jsp/adminRetrieveAllCategories.jsp"
+						class="btn-cancel">
+
+						Cancel
+
+					</a>
+
+					<button
+						type="submit"
+						class="btn-submit">
+
+						Create Category
+
+					</button>
+
+				</div>
+
+			</form>
+
+		</section>
+
+	</main>
+
+	<script>
+		const imageInput =
+			document.getElementById(
+				"categoryImage"
+			);
+
+		const imagePreview =
+			document.getElementById(
+				"imagePreview"
+			);
+
+		const previewContainer =
+			document.getElementById(
+				"imagePreviewContainer"
+			);
+
+		const removeImageButton =
+			document.getElementById(
+				"removeImageButton"
+			);
+
+		let currentPreviewUrl = null;
+
+		function clearImagePreview() {
+
+			if (currentPreviewUrl !== null) {
+
+				URL.revokeObjectURL(
+					currentPreviewUrl
+				);
+
+				currentPreviewUrl = null;
+			}
+
+			imageInput.value = "";
+
+			imagePreview.removeAttribute(
+				"src"
+			);
+
+			previewContainer.classList.remove(
+				"show"
+			);
+		}
+
+		imageInput.addEventListener(
+			"change",
+			function () {
+
+				const selectedFile =
+					imageInput.files[0];
+
+				if (!selectedFile) {
+					clearImagePreview();
+					return;
+				}
+
+				const allowedTypes = [
+					"image/jpeg",
+					"image/png",
+					"image/webp"
+				];
+
+				if (!allowedTypes.includes(
+						selectedFile.type)) {
+
+					alert(
+						"Please select a JPG, JPEG, PNG or WebP image."
+					);
+
+					clearImagePreview();
+					return;
+				}
+
+				const maximumSize =
+					5 * 1024 * 1024;
+
+				if (selectedFile.size
+						> maximumSize) {
+
+					alert(
+						"The image must be 5 MB or smaller."
+					);
+
+					clearImagePreview();
+					return;
+				}
+
+				if (currentPreviewUrl !== null) {
+
+					URL.revokeObjectURL(
+						currentPreviewUrl
+					);
+				}
+
+				currentPreviewUrl =
+					URL.createObjectURL(
+						selectedFile
+					);
+
+				imagePreview.src =
+					currentPreviewUrl;
+
+				previewContainer.classList.add(
+					"show"
+				);
+			}
+		);
+
+		removeImageButton.addEventListener(
+			"click",
+			clearImagePreview
+		);
+	</script>
 
 </body>
 </html>
