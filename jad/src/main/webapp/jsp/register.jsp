@@ -203,10 +203,10 @@ if ("POST".equalsIgnoreCase(
 	<title>Register | Shiny</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/auth.css?v=7">
+		href="<%=request.getContextPath()%>/css/auth.css?v=8">
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/authModal.css?v=2">
+		href="<%=request.getContextPath()%>/css/authModal.css?v=3">
 
 	<link rel="stylesheet"
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">

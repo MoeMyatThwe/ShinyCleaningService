@@ -75,7 +75,7 @@ if (previousPage == null
 	<title>Logout | Shiny</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/authModal.css?v=1">
+		href="<%=request.getContextPath()%>/css/authModal.css?v=2">
 
 	<style>
 		html,
@@ -86,7 +86,7 @@ if (previousPage == null
 		}
 
 		body {
-			font-family: Arial, sans-serif;
+			font-family: Georgia, "Times New Roman", serif;
 			background-color: #fff8e1;
 		}
 	</style>

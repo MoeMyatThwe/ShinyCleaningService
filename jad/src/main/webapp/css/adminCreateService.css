@@ -1,16 +1,16 @@
-/* 
-JAD-CA1
-Class-DIT/FT/2A/23
-Student Name: Thiri Lae Win, Moe Myat Thwe
-Admin No.: P2340739, P2340362
-*/
+/*
+ * JAD-CA1
+ * Class-DIT/FT/2A/23
+ * Student Name: Thiri Lae Win, Moe Myat Thwe
+ * Admin No.: P2340739, P2340362
+ */
 
 @charset "UTF-8";
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html,
@@ -21,100 +21,204 @@ body {
 
 body {
     min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #333;
+
+    color: #39332f;
     background-color: #fff8e1;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.5;
+
+    overflow-x: hidden;
 }
 
-/* Main content */
+/* =========================================================
+   Main page content
+========================================================= */
+
 .create-service-content {
     width: 100%;
-    padding: 120px 30px 50px;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 120px 30px 60px;
 }
 
-/* Page title */
+/* =========================================================
+   Page heading
+========================================================= */
+
 .page-heading {
-    margin-bottom: 32px;
+    margin-bottom: 30px;
+
     text-align: center;
 }
 
 .page-heading h1 {
-    margin-bottom: 10px;
-    color: #6b4226;
-    font-size: 2.5rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.15);
+    margin: 0 0 8px;
+
+    color: #674636;
+
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+
+    text-shadow: none;
 }
 
 .page-heading p {
-    color: #6b625d;
-    font-size: 1rem;
-    line-height: 1.5;
+    margin: 0;
+
+    color: #6e655f;
+
+    font-size: 0.98rem;
+    line-height: 1.55;
 }
 
-/* Form card */
+/* =========================================================
+   Message
+========================================================= */
+
+.message {
+    width: 100%;
+    max-width: 680px;
+
+    margin: 0 auto 20px;
+    padding: 14px 17px;
+
+    border-radius: 8px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.error-message {
+    color: #893b38;
+    background-color: #fff1f0;
+
+    border: 1px solid #e8c0bd;
+}
+
+/* =========================================================
+   Form card
+========================================================= */
+
 .form-card {
     width: 100%;
     max-width: 680px;
+
     margin: 0 auto;
     padding: 30px;
-    background-color: white;
-    border: 1px solid #ddd;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e0d4ca;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    box-shadow:
+        0 5px 14px rgba(70, 47, 36, 0.07);
 }
 
 .service-form {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
+
+    width: 100%;
 }
+
+/* =========================================================
+   Form groups and labels
+========================================================= */
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
+
+    min-width: 0;
 }
 
 .form-group label {
     color: #674636;
-    font-size: 0.95rem;
-    font-weight: bold;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
 }
 
-/* Text fields */
+/* =========================================================
+   Form controls
+========================================================= */
+
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 12px 13px;
-    color: #333;
-    background-color: white;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-family: Arial, sans-serif;
-    font-size: 0.95rem;
+    min-height: 43px;
+    padding: 11px 13px;
+
+    color: #4c433e;
+    background-color: #ffffff;
+
+    border: 1px solid #d5c6ba;
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    line-height: 1.45;
+
+    outline: none;
+
     transition:
         border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-group select {
+    cursor: pointer;
 }
 
 .form-group textarea {
     min-height: 125px;
-    line-height: 1.5;
+
     resize: vertical;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #baa491;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    outline: none;
-    border-color: #674636;
-    box-shadow: 0 0 0 3px rgba(103, 70, 54, 0.14);
+    border-color: #8e6853;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.1);
 }
 
-/* Price field */
+input::placeholder,
+textarea::placeholder {
+    color: #a39992;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    opacity: 1;
+}
+
+/* =========================================================
+   Price field
+========================================================= */
+
 .price-input-container {
     position: relative;
 }
@@ -123,8 +227,13 @@ body {
     position: absolute;
     top: 50%;
     left: 13px;
+
     color: #674636;
-    font-weight: bold;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+
     transform: translateY(-50%);
     pointer-events: none;
 }
@@ -133,18 +242,30 @@ body {
     padding-left: 31px;
 }
 
-/* File input */
+/* =========================================================
+   File upload
+========================================================= */
+
 .file-upload-area {
     padding: 12px;
-    background-color: #fffaf0;
+
+    background-color: #fffaf1;
+
     border: 1px dashed #cdbdaf;
     border-radius: 7px;
 }
 
 .form-group input[type="file"] {
+    min-height: auto;
     padding: 0;
+
     background-color: transparent;
+
     border: none;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+
     cursor: pointer;
 }
 
@@ -153,43 +274,69 @@ body {
 }
 
 .form-group input[type="file"]::file-selector-button {
+    min-height: 37px;
     margin-right: 12px;
-    padding: 9px 14px;
-    color: white;
+    padding: 8px 13px;
+
+    color: #ffffff;
     background-color: #674636;
-    border: none;
-    border-radius: 5px;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
+
+    border: 1px solid #674636;
+    border-radius: 6px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background-color 0.2s ease;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .form-group input[type="file"]::file-selector-button:hover {
     background-color: #835945;
+    border-color: #835945;
+
+    transform: translateY(-1px);
 }
 
+/* =========================================================
+   Field messages
+========================================================= */
+
 .field-help {
-    color: #777;
-    font-size: 0.82rem;
+    color: #817770;
+
+    font-size: 0.78rem;
     line-height: 1.4;
 }
 
 .field-warning {
-    padding: 10px;
-    color: #8a5d00;
+    padding: 10px 12px;
+
+    color: #765500;
     background-color: #fff1bd;
+
     border: 1px solid #ead58d;
     border-radius: 6px;
-    font-size: 0.85rem;
+
+    font-size: 0.82rem;
+    line-height: 1.45;
 }
 
-/* Image preview */
+/* =========================================================
+   Image preview
+========================================================= */
+
 .image-preview-container {
     display: none;
-    flex-direction: column;
     align-items: center;
+    flex-direction: column;
     gap: 12px;
+
     width: 100%;
     margin-top: 5px;
 }
@@ -200,37 +347,69 @@ body {
 
 .image-preview {
     display: block;
+
     width: 100%;
     max-width: 400px;
     height: 240px;
+
     object-fit: cover;
-    border: 1px solid #ddd;
+
+    border: 1px solid #e0d4ca;
     border-radius: 8px;
-    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.1);
+
+    box-shadow:
+        0 4px 10px rgba(70, 47, 36, 0.08);
 }
 
 .remove-image-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 37px;
     padding: 8px 13px;
-    color: #9b3030;
-    background-color: white;
-    border: 1px solid #d8aaaa;
-    border-radius: 5px;
-    font-family: Arial, sans-serif;
-    font-size: 0.85rem;
-    font-weight: bold;
+
+    color: #893b38;
+    background-color: #fff1f0;
+
+    border: 1px solid #e8c0bd;
+    border-radius: 6px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+
     cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .remove-image-button:hover {
-    background-color: #fde2e2;
+    color: #ffffff;
+    background-color: #a64d48;
+    border-color: #a64d48;
+
+    transform: translateY(-1px);
 }
 
-/* Buttons */
+/* =========================================================
+   Form actions
+========================================================= */
+
 .form-actions {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
-    gap: 12px;
-    margin-top: 5px;
+    gap: 11px;
+
+    margin-top: 8px;
+    padding-top: 22px;
+
+    border-top: 1px solid #ebe2db;
 }
 
 .btn-cancel,
@@ -238,77 +417,93 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     min-width: 140px;
     min-height: 43px;
-    padding: 11px 18px;
-    border-radius: 6px;
-    font-family: Arial, sans-serif;
-    font-size: 0.95rem;
-    font-weight: bold;
+    padding: 10px 17px;
+
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
     text-decoration: none;
+    white-space: nowrap;
+
     cursor: pointer;
+
     transition:
+        color 0.2s ease,
         background-color 0.2s ease,
         border-color 0.2s ease,
-        transform 0.2s ease;
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .btn-cancel {
     color: #674636;
-    background-color: white;
-    border: 1px solid #cdbdaf;
+    background-color: #ffffff;
+
+    border: 1px solid #d1c0b3;
 }
 
 .btn-cancel:hover {
     color: #674636;
-    background-color: #f3e8d8;
-    border-color: #674636;
+    background-color: #f6ecdd;
+    border-color: #baa491;
+
+    transform: translateY(-1px);
 }
 
 .btn-submit {
-    color: white;
+    color: #ffffff;
     background-color: #674636;
+
     border: 1px solid #674636;
 }
 
 .btn-submit:hover:not(:disabled) {
+    color: #ffffff;
     background-color: #835945;
     border-color: #835945;
+
+    box-shadow:
+        0 5px 11px rgba(103, 70, 54, 0.18);
+
     transform: translateY(-1px);
 }
 
 .btn-submit:disabled {
-    color: #999;
+    color: #999999;
     background-color: #e5e5e5;
+
     border-color: #d5d5d5;
+
     cursor: not-allowed;
 }
 
-/* Messages */
-.message {
-    width: 100%;
-    max-width: 680px;
-    margin: 0 auto 20px;
-    padding: 14px 16px;
-    border-radius: 6px;
-    text-align: center;
-    font-size: 0.95rem;
+.btn-cancel:focus-visible,
+.btn-submit:focus-visible,
+.remove-image-button:focus-visible {
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.15);
 }
 
-.error-message {
-    color: #9b3030;
-    background-color: #fde2e2;
-    border: 1px solid #efb8b8;
-}
+/* =========================================================
+   Responsive: tablet
+========================================================= */
 
-/* Tablet */
 @media (max-width: 900px) {
+
     .create-service-content {
-        padding: 110px 20px 40px;
+        padding: 110px 20px 50px;
     }
 
     .page-heading h1 {
-        font-size: 2.2rem;
+        font-size: 1.95rem;
     }
 
     .form-card {
@@ -317,8 +512,12 @@ body {
     }
 }
 
-/* Mobile */
+/* =========================================================
+   Responsive: mobile
+========================================================= */
+
 @media (max-width: 600px) {
+
     .create-service-content {
         padding: 100px 15px 35px;
     }
@@ -328,23 +527,23 @@ body {
     }
 
     .page-heading h1 {
-        font-size: 2rem;
+        font-size: 1.72rem;
     }
 
     .page-heading p {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
     }
 
     .form-card {
-        padding: 20px;
-        border-radius: 8px;
+        padding: 18px;
     }
 
     .service-form {
-        gap: 17px;
+        gap: 18px;
     }
 
     .form-actions {
+        align-items: stretch;
         flex-direction: column-reverse;
     }
 
@@ -358,15 +557,19 @@ body {
     }
 }
 
-/* Small mobile */
+/* =========================================================
+   Responsive: very small mobile
+========================================================= */
+
 @media (max-width: 380px) {
+
     .create-service-content {
-        padding-right: 10px;
-        padding-left: 10px;
+        padding-right: 9px;
+        padding-left: 9px;
     }
 
     .form-card {
-        padding: 16px;
+        padding: 15px;
     }
 
     .image-preview {

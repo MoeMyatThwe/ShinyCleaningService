@@ -29,7 +29,7 @@
 <title>Customer Feedback | Shiny Admin</title>
 
 <link rel="stylesheet"
-	href="<%=request.getContextPath()%>/css/adminRetrieveFeedback.css?v=1">
+	href="<%=request.getContextPath()%>/css/adminRetrieveFeedback.css?v=2">
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>

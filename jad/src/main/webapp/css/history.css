@@ -1,9 +1,9 @@
 /*
-JAD-CA1
-Class-DIT/FT/2A/23
-Student Name: Moe Myat Thwe
-Admin No.: P2340362
-*/
+ * JAD-CA1
+ * Class-DIT/FT/2A/23
+ * Student Name: Moe Myat Thwe
+ * Admin No.: P2340362
+ */
 
 @charset "UTF-8";
 
@@ -16,67 +16,263 @@ body {
     width: 100%;
     min-height: 100%;
     margin: 0;
-    overflow-x: hidden;
 }
 
 body.service-history-page {
-    font-family: Arial, sans-serif;
-    color: #333;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+
+    color: #3f3834;
     background-color: #fff8e1;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    overflow-x: hidden;
 }
 
-/* Main page */
+/* =========================================
+   Main page
+========================================= */
+
 .service-history-content {
+    flex: 1;
+
     width: 100%;
-    min-height: calc(100vh - 190px);
-    padding: 55px 30px 70px;
+    padding: 0 30px 70px;
 }
 
-/* Page heading */
+/* =========================================
+   Breadcrumb
+========================================= */
+
+.history-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 22px auto 0;
+
+    color: #81766f;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.history-breadcrumb a {
+    color: #674636;
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.history-breadcrumb a:hover {
+    color: #835945;
+    text-decoration: underline;
+}
+
+.history-breadcrumb .current-page {
+    color: #3f3834;
+    font-weight: 700;
+}
+
+/* =========================================
+   Page heading
+========================================= */
+
+.history-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 30px auto 32px;
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #dfd1c5;
+}
+
 .history-heading {
-    margin: 0 auto 38px;
-    text-align: center;
+    margin: 0;
+}
+
+.history-eyebrow {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #98715b;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
 }
 
 .history-heading h1 {
-    margin: 0 0 10px;
+    margin: 0 0 9px;
 
     color: #674636;
 
-    font-size: 2.5rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-
-    text-shadow:
-        2px 2px 5px rgba(0, 0, 0, 0.14);
+    font-size: 2.45rem;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .history-heading p {
+    max-width: 700px;
     margin: 0;
 
     color: #6b625d;
 
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
-/* Booking list */
+.history-browse-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 11px 18px;
+
+    color: #ffffff;
+    background-color: #674636;
+
+    border: 1px solid #674636;
+    border-radius: 7px;
+
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.history-browse-button:hover {
+    color: #ffffff;
+    background-color: #835945;
+    border-color: #835945;
+
+    box-shadow: 0 5px 12px rgba(103, 70, 54, 0.18);
+
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   Summary cards
+========================================= */
+
+.history-summary {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 18px;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto 28px;
+}
+
+.history-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-width: 0;
+    padding: 19px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e1d5ca;
+    border-radius: 9px;
+
+    box-shadow: 0 4px 12px rgba(77, 51, 39, 0.07);
+}
+
+.summary-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+
+    width: 42px;
+    height: 42px;
+
+    color: #674636;
+    background-color: #fff5df;
+
+    border: 1px solid #e9d5bc;
+    border-radius: 50%;
+
+    font-size: 1rem;
+}
+
+.history-summary-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.summary-label {
+    color: #80756e;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.history-summary-card strong {
+    color: #674636;
+
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+/* =========================================
+   Booking list
+========================================= */
+
 .history-list {
     display: grid;
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
-
     gap: 24px;
 
     width: 100%;
-    max-width: 1250px;
+    max-width: 1280px;
+
     margin: 0 auto;
 }
 
-/* Booking card */
+/* =========================================
+   Booking card
+========================================= */
+
 .history-card {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns:
+        220px
+        minmax(0, 1fr);
 
     min-width: 0;
     overflow: hidden;
@@ -86,30 +282,36 @@ body.service-history-page {
     border: 1px solid #ded2c6;
     border-radius: 11px;
 
-    box-shadow:
-        0 5px 12px rgba(0, 0, 0, 0.11);
+    box-shadow: 0 5px 14px rgba(66, 44, 33, 0.1);
 
     transition:
+        border-color 0.2s ease,
         transform 0.2s ease,
         box-shadow 0.2s ease;
 }
 
 .history-card:hover {
-    transform: translateY(-3px);
+    border-color: #ccb6a4;
 
-    box-shadow:
-        0 8px 18px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 9px 20px rgba(66, 44, 33, 0.14);
+
+    transform: translateY(-3px);
 }
 
-/* Fixed service image */
+/* =========================================
+   Service image
+========================================= */
+
 .history-image-container {
+    position: relative;
+
     width: 100%;
     height: 100%;
-    min-height: 290px;
+    min-height: 325px;
 
     overflow: hidden;
 
-    background-color: #eee;
+    background-color: #eee7e0;
 }
 
 .history-service-image {
@@ -120,9 +322,40 @@ body.service-history-page {
 
     object-fit: cover;
     object-position: center;
+
+    transition: transform 0.3s ease;
 }
 
-/* Card content */
+.history-card:hover .history-service-image {
+    transform: scale(1.025);
+}
+
+.history-booking-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 10px;
+
+    color: #ffffff;
+    background-color: rgba(60, 40, 31, 0.82);
+
+    border-radius: 6px;
+
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+
+    backdrop-filter: blur(3px);
+}
+
+/* =========================================
+   Card content
+========================================= */
+
 .history-card-content {
     display: flex;
     flex-direction: column;
@@ -135,20 +368,21 @@ body.service-history-page {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-
     gap: 16px;
 
     margin-bottom: 20px;
 }
 
-.booking-reference {
-    margin: 0 0 5px;
+.history-service-label {
+    display: block;
 
-    color: #8a7a70;
+    margin-bottom: 5px;
 
-    font-size: 0.78rem;
-    font-weight: bold;
-    letter-spacing: 0.04em;
+    color: #98715b;
+
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
 }
 
@@ -163,19 +397,23 @@ body.service-history-page {
     overflow-wrap: anywhere;
 }
 
-/* Status badges */
+/* =========================================
+   Status badges
+========================================= */
+
 .history-status {
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
 
-    padding: 6px 11px;
+    padding: 7px 11px;
 
     border-radius: 20px;
 
-    font-size: 0.78rem;
-    font-weight: bold;
+    font-size: 0.76rem;
+    font-weight: 700;
     white-space: nowrap;
 }
 
@@ -200,25 +438,27 @@ body.service-history-page {
 }
 
 .status-default {
-    color: #555;
+    color: #555555;
     background-color: #e9e9e9;
 }
 
-/* Main detail grid */
+/* =========================================
+   Detail grid
+========================================= */
+
 .history-details-grid {
     display: grid;
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
 
-    gap: 15px 20px;
-
-    margin-bottom: 18px;
+    margin-bottom: 19px;
 }
 
 .history-detail {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
 
     min-width: 0;
 }
@@ -226,58 +466,85 @@ body.service-history-page {
 .detail-label {
     color: #85746a;
 
-    font-size: 0.78rem;
-    font-weight: bold;
-    letter-spacing: 0.03em;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
 .detail-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
     color: #3f3834;
 
-    font-size: 0.94rem;
-    line-height: 1.4;
+    font-size: 0.93rem;
+    line-height: 1.45;
 
     overflow-wrap: anywhere;
+}
+
+.detail-value i {
+    color: #9a7560;
+    font-size: 0.86rem;
 }
 
 .history-price {
     color: #674636;
-    font-weight: bold;
+
+    font-size: 1rem;
+    font-weight: 700;
 }
 
-/* Address and request */
-.history-address,
-.history-request {
-    padding-top: 14px;
-    margin-top: 2px;
+/* =========================================
+   Address and request
+========================================= */
+
+.history-information-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding-top: 16px;
 
     border-top: 1px solid #eee4da;
 }
 
+.history-address,
+.history-request {
+    min-width: 0;
+}
+
+.history-address .detail-label,
+.history-request .detail-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
 .history-address p,
 .history-request p {
-    margin: 6px 0 0;
+    margin: 7px 0 0;
 
     color: #4d4540;
 
-    font-size: 0.92rem;
-    line-height: 1.5;
+    font-size: 0.91rem;
+    line-height: 1.55;
 
     overflow-wrap: anywhere;
 }
 
-.history-request {
-    margin-top: 14px;
-}
+/* =========================================
+   Feedback button
+========================================= */
 
-/* Feedback button */
 .history-card-actions {
     display: flex;
     justify-content: flex-end;
 
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 21px;
 }
 
 .history-card-actions form {
@@ -289,6 +556,7 @@ body.service-history-page {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
 
     min-height: 42px;
     padding: 10px 18px;
@@ -301,7 +569,7 @@ body.service-history-page {
 
     font-family: Arial, sans-serif;
     font-size: 0.9rem;
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
 
     cursor: pointer;
@@ -309,7 +577,8 @@ body.service-history-page {
     transition:
         background-color 0.2s ease,
         border-color 0.2s ease,
-        transform 0.2s ease;
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .history-feedback-button:hover,
@@ -318,27 +587,49 @@ body.service-history-page {
     background-color: #835945;
     border-color: #835945;
 
+    box-shadow: 0 5px 11px rgba(103, 70, 54, 0.18);
+
     transform: translateY(-1px);
 }
 
-/* Empty, login and error cards */
-.history-state-card {
-    grid-column: 1 / -1;
+/* =========================================
+   Empty, login and error states
+========================================= */
 
+.history-state-card {
     width: 100%;
     max-width: 650px;
-    margin: 0 auto;
-    padding: 38px 30px;
+
+    margin: 30px auto 0;
+    padding: 45px 30px;
 
     background-color: #ffffff;
 
     border: 1px solid #ded2c6;
     border-radius: 11px;
 
-    box-shadow:
-        0 5px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 6px 16px rgba(66, 44, 33, 0.1);
 
     text-align: center;
+}
+
+.history-state-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin-bottom: 20px;
+
+    color: #674636;
+    background-color: #fff5df;
+
+    border: 1px solid #e7d2bb;
+    border-radius: 50%;
+
+    font-size: 1.65rem;
 }
 
 .history-state-card h2 {
@@ -346,28 +637,38 @@ body.service-history-page {
 
     color: #674636;
 
-    font-size: 1.45rem;
+    font-size: 1.48rem;
 }
 
 .history-state-card p {
-    margin: 0 0 22px;
+    max-width: 500px;
+    margin: 0 auto 23px;
 
     color: #625a55;
 
     font-size: 0.95rem;
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
 .error-state {
+    background-color: #fff8f8;
     border-color: #efb8b8;
-    background-color: #fff7f7;
+}
+
+.error-state .history-state-icon {
+    color: #9b3030;
+    background-color: #fde8e8;
+    border-color: #efb8b8;
 }
 
 .error-state h2 {
     color: #9b3030;
 }
 
-/* Floating checkout confirmation */
+/* =========================================
+   Checkout confirmation toast
+========================================= */
+
 .history-success-toast {
     position: fixed;
     top: 105px;
@@ -377,10 +678,9 @@ body.service-history-page {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-
     gap: 15px;
 
-    width: min(390px, calc(100% - 30px));
+    width: min(410px, calc(100% - 30px));
     padding: 17px;
 
     background-color: #ffffff;
@@ -389,8 +689,7 @@ body.service-history-page {
     border-left: 5px solid #674636;
     border-radius: 9px;
 
-    box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
 
     animation: showHistoryToast 0.28s ease;
 }
@@ -409,9 +708,9 @@ body.service-history-page {
 
 .success-toast-icon {
     display: flex;
-    flex: 0 0 34px;
     align-items: center;
     justify-content: center;
+    flex: 0 0 34px;
 
     width: 34px;
     height: 34px;
@@ -421,7 +720,7 @@ body.service-history-page {
 
     border-radius: 50%;
 
-    font-weight: bold;
+    font-size: 0.9rem;
 }
 
 .success-toast-text {
@@ -439,15 +738,16 @@ body.service-history-page {
 
 .success-toast-text span {
     color: #59514c;
+
     font-size: 0.87rem;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 .success-toast-close {
     display: inline-flex;
-    flex: 0 0 34px;
     align-items: center;
     justify-content: center;
+    flex: 0 0 34px;
 
     width: 34px;
     height: 34px;
@@ -459,8 +759,7 @@ body.service-history-page {
     border: none;
     border-radius: 5px;
 
-    font-size: 1.35rem;
-    line-height: 1;
+    font-size: 1.1rem;
 
     cursor: pointer;
 }
@@ -481,34 +780,69 @@ body.service-history-page {
     }
 }
 
-/* Smaller desktop */
+/* =========================================
+   Footer
+========================================= */
+
+.history-page-footer {
+    margin-top: auto;
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
 @media (max-width: 1100px) {
+
+    .history-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
     .history-list {
         grid-template-columns: 1fr;
-        max-width: 850px;
+        max-width: 880px;
     }
 
     .history-card {
-        grid-template-columns: 240px minmax(0, 1fr);
+        grid-template-columns:
+            250px
+            minmax(0, 1fr);
     }
 }
 
-/* Tablet */
 @media (max-width: 760px) {
+
     .service-history-content {
-        padding: 42px 20px 55px;
+        padding-right: 20px;
+        padding-bottom: 55px;
+        padding-left: 20px;
+    }
+
+    .history-page-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 20px;
+
+        margin-top: 25px;
     }
 
     .history-heading h1 {
-        font-size: 2.1rem;
+        font-size: 2.05rem;
+    }
+
+    .history-browse-button {
+        align-self: flex-start;
     }
 
     .history-card {
-        grid-template-columns: 190px minmax(0, 1fr);
+        grid-template-columns:
+            190px
+            minmax(0, 1fr);
     }
 
     .history-image-container {
-        min-height: 310px;
+        min-height: 350px;
     }
 
     .history-card-content {
@@ -517,26 +851,52 @@ body.service-history-page {
 
     .history-card-header {
         flex-direction: column;
-        gap: 10px;
+        gap: 11px;
     }
 }
 
-/* Mobile */
 @media (max-width: 600px) {
+
     .service-history-content {
-        padding: 34px 15px 45px;
+        padding-right: 14px;
+        padding-bottom: 45px;
+        padding-left: 14px;
     }
 
-    .history-heading {
-        margin-bottom: 28px;
+    .history-breadcrumb {
+        flex-wrap: wrap;
+        margin-top: 17px;
+        padding-right: 2px;
+        padding-left: 2px;
+
+        font-size: 0.88rem;
+    }
+
+    .history-page-header {
+        margin-bottom: 25px;
     }
 
     .history-heading h1 {
-        font-size: 1.85rem;
+        font-size: 1.82rem;
     }
 
     .history-heading p {
-        font-size: 0.93rem;
+        font-size: 0.92rem;
+    }
+
+    .history-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .history-summary-card {
+        padding: 15px;
+    }
+
+    .summary-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
     }
 
     .history-card {
@@ -544,13 +904,12 @@ body.service-history-page {
     }
 
     .history-image-container {
-        height: 210px;
+        height: 220px;
         min-height: 0;
     }
 
     .history-card-header {
         flex-direction: row;
-        align-items: flex-start;
     }
 
     .history-details-grid {
@@ -566,11 +925,15 @@ body.service-history-page {
     }
 }
 
-/* Very small mobile */
 @media (max-width: 420px) {
+
     .service-history-content {
         padding-right: 10px;
         padding-left: 10px;
+    }
+
+    .history-summary {
+        grid-template-columns: 1fr;
     }
 
     .history-card-content {
@@ -583,11 +946,17 @@ body.service-history-page {
 
     .history-details-grid {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 13px;
     }
 
     .history-state-card {
-        padding: 28px 18px;
+        padding: 32px 18px;
+    }
+
+    .history-browse-button,
+    .history-primary-button,
+    .history-feedback-button {
+        width: 100%;
     }
 
     .history-success-toast {

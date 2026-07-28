@@ -402,6 +402,56 @@ public class ServiceDAO {
 			return false;
 		}
 	}
+	
+	/*
+	 * Count services belonging to one category.
+	 */
+	public int countServicesByCategory(
+			int categoryId) {
+
+		String sql =
+				"SELECT COUNT(*) AS service_count " +
+				"FROM service " +
+				"WHERE category_id = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(
+							sql)
+		) {
+
+			statement.setInt(
+					1,
+					categoryId);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				if (resultSet.next()) {
+
+					return resultSet.getInt(
+							"service_count");
+				}
+			}
+
+		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to count services for category ID "
+					+ categoryId
+					+ ": "
+					+ e.getMessage());
+
+			e.printStackTrace();
+		}
+
+		return 0;
+	}
 
 	/*
 	 * Count all services.

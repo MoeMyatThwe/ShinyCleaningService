@@ -31,10 +31,10 @@
 	<title>Manage Bookings</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminManageBooking.css?v=8">
+		href="<%=request.getContextPath()%>/css/adminManageBooking.css?v=9">
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminTableTools.css?v=3">
+		href="<%=request.getContextPath()%>/css/adminTableTools.css?v=4">
 
 	<link rel="stylesheet"
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">

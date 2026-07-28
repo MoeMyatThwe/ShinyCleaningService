@@ -36,10 +36,10 @@
 	<title>Booking Details</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/home.css?v=2">
+		href="<%=request.getContextPath()%>/css/home.css?v=3">
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/bookingDetails.css?v=4">
+		href="<%=request.getContextPath()%>/css/bookingDetails.css?v=5">
 </head>
 
 <body>

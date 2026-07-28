@@ -1,4 +1,4 @@
-<%--  
+<%--
     JAD-CA1
     Class-DIT/FT/2A/23
     Student Name: Thiri Lae Win, Moe Myat Thwe
@@ -25,12 +25,14 @@
 	<meta name="viewport"
 		content="width=device-width, initial-scale=1.0">
 
-	<title>All Categories</title>
+	<title>All Categories | Shiny Admin</title>
 
-	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminRetrieveAllCategories.css?v=3">
+	<link
+		rel="stylesheet"
+		href="<%=request.getContextPath()%>/css/adminRetrieveAllCategories.css?v=5">
 
-	<link rel="stylesheet"
+	<link
+		rel="stylesheet"
 		href="<%=request.getContextPath()%>/css/adminModal.css?v=1">
 
 </head>
@@ -55,7 +57,9 @@
 
 				<div class="section-title">
 
-					<h2>All Categories</h2>
+					<h1>
+						All Categories
+					</h1>
 
 					<p>
 						View each category, its available services,
@@ -78,17 +82,32 @@
 
 				<table>
 
+					<colgroup>
+						<col class="category-column">
+						<col class="service-column">
+						<col class="booking-column">
+						<col class="action-column">
+					</colgroup>
+
 					<thead>
 
 						<tr>
 
-							<th>Category Name</th>
+							<th scope="col">
+								Category Name
+							</th>
 
-							<th>Services</th>
+							<th scope="col">
+								Services
+							</th>
 
-							<th>Bookings</th>
+							<th scope="col">
+								Bookings
+							</th>
 
-							<th>Actions</th>
+							<th scope="col">
+								Actions
+							</th>
 
 						</tr>
 
@@ -123,7 +142,9 @@
 								%>
 
 								<span class="category-description">
+
 									<%=category.getDescription()%>
+
 								</span>
 
 								<%
@@ -132,9 +153,10 @@
 
 							</td>
 
-							<td>
+							<td class="summary-cell">
 
-								<span class="summary-badge service-count-badge">
+								<span
+									class="summary-badge service-count-badge">
 
 									<%=category.getServiceCount()%>
 
@@ -146,9 +168,10 @@
 
 							</td>
 
-							<td>
+							<td class="summary-cell">
 
-								<span class="summary-badge booking-count-badge">
+								<span
+									class="summary-badge booking-count-badge">
 
 									<%=category.getBookingCount()%>
 
@@ -162,39 +185,43 @@
 
 							<td class="action-cell">
 
-								<a
-									class="btn-update"
-									href="<%=request.getContextPath()%>/jsp/adminUpdateCategory.jsp?categoryId=<%=category.getId()%>">
+								<div class="action-buttons">
 
-									Update
+									<a
+										class="btn-update"
+										href="<%=request.getContextPath()%>/jsp/adminUpdateCategory.jsp?categoryId=<%=category.getId()%>">
 
-								</a>
+										Update
 
-								<form
-									id="<%=deleteFormId%>"
-									class="delete-category-form"
-									method="post"
-									action="<%=request.getContextPath()%>/jsp/adminDeleteCategory.jsp">
+									</a>
 
-									<input
-										type="hidden"
-										name="categoryId"
-										value="<%=category.getId()%>">
+									<form
+										id="<%=deleteFormId%>"
+										class="delete-category-form"
+										method="post"
+										action="<%=request.getContextPath()%>/jsp/adminDeleteCategory.jsp">
 
-									<button
-										type="button"
-										class="btn-delete"
-										onclick="openAdminModal(
-											'<%=deleteFormId%>',
-											'Delete Category',
-											'Are you sure you want to delete this category?'
-										)">
+										<input
+											type="hidden"
+											name="categoryId"
+											value="<%=category.getId()%>">
 
-										Delete
+										<button
+											type="button"
+											class="btn-delete"
+											onclick="openAdminModal(
+												'<%=deleteFormId%>',
+												'Delete Category',
+												'Are you sure you want to delete this category?'
+											)">
 
-									</button>
+											Delete
 
-								</form>
+										</button>
+
+									</form>
+
+								</div>
 
 							</td>
 
@@ -239,4 +266,5 @@
 	</script>
 
 </body>
+
 </html>

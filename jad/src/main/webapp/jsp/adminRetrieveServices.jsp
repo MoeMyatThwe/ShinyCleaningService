@@ -27,10 +27,10 @@
 	<title>All Services</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminRetrieveServices.css?v=12">
+		href="<%=request.getContextPath()%>/css/adminRetrieveServices.css?v=13">
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminModal.css?v=2">
+		href="<%=request.getContextPath()%>/css/adminModal.css?v=3">
 </head>
 
 <body>

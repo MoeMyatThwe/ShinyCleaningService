@@ -1,99 +1,140 @@
 /*
-JAD-CA1
-Class-DIT/FT/2A/23
-Student Name: Moe Myat Thwe
-Admin No.: P2340362
-*/
+ * JAD-CA1
+ * Class-DIT/FT/2A/23
+ * Student Name: Moe Myat Thwe
+ * Admin No.: P2340362
+ */
 
 @charset "UTF-8";
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html,
 body {
     width: 100%;
     min-height: 100%;
-    margin: 0;
-    overflow-x: hidden;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #333;
+    min-height: 100vh;
+
+    color: #39332f;
     background-color: #fff8e1;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.5;
+
+    overflow-x: hidden;
 }
 
-/* Main page area */
+button,
+input,
+select,
+textarea {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =========================================================
+   Main page area
+========================================================= */
+
 .booking-page-content {
     width: 100%;
+    max-width: 1100px;
     min-height: calc(100vh - 100px);
+
+    margin: 0 auto;
     padding: 45px 30px 60px;
 }
 
-/* Back button above the booking card */
+/* =========================================================
+   Back button above booking card
+========================================================= */
+
 .back-to-services-button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
 
     width: fit-content;
+    min-height: 43px;
+
     margin-bottom: 20px;
-    padding: 10px 16px;
+    padding: 10px 17px;
 
-    color: white;
-    background-color: #674636;
-    border: 1px solid #674636;
-    border-radius: 6px;
+    color: #674636;
+    background-color: #ffffff;
 
-    font-size: 0.95rem;
-    font-weight: bold;
+    border: 1px solid #d1c0b3;
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
     text-decoration: none;
-
-    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.14);
+    white-space: nowrap;
 
     transition:
+        color 0.2s ease,
         background-color 0.2s ease,
         border-color 0.2s ease,
-        transform 0.2s ease;
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .back-to-services-button:hover {
-    color: white;
-    background-color: #835945;
-    border-color: #835945;
+    color: #674636;
+    background-color: #f6ecdd;
+    border-color: #baa491;
+
     transform: translateY(-1px);
 }
 
-/* Main booking card */
+/* =========================================================
+   Main booking card
+========================================================= */
+
 .booking-container {
     width: 100%;
     max-width: 850px;
-    margin: 0 auto;
-    padding: 28px;
 
-    background-color: #fffaf0;
-    border: 1px solid #e4d8ca;
+    margin: 0 auto;
+    padding: 30px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e0d4ca;
     border-radius: 10px;
 
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+    box-shadow:
+        0 5px 14px rgba(70, 47, 36, 0.07);
 }
 
-/* Service information */
+/* =========================================================
+   Service information
+========================================================= */
+
 .service-summary {
     margin-bottom: 28px;
+
     text-align: center;
 }
 
 .service-summary h1 {
-    margin: 0 0 14px;
+    margin: 0 0 10px;
 
     color: #674636;
 
     font-size: 1.75rem;
-    font-weight: bold;
-    line-height: 1.3;
+    font-weight: 700;
+    line-height: 1.25;
 
     overflow-wrap: anywhere;
 }
@@ -101,32 +142,37 @@ body {
 .service-summary p {
     margin: 7px 0;
 
-    color: #444;
+    color: #6e655f;
 
-    font-size: 1rem;
+    font-size: 0.84rem;
     line-height: 1.5;
 }
 
 .service-summary strong {
     color: #674636;
+
+    font-weight: 700;
 }
 
-/*
- * Fixed image container.
- * Every uploaded image occupies the same area.
- */
+/* =========================================================
+   Service image
+========================================================= */
+
 .service-image-container {
     width: 100%;
     height: 320px;
+
     margin-top: 20px;
 
     overflow: hidden;
 
-    background-color: #eee;
-    border: 1px solid #ddd;
+    background-color: #eee8e3;
+
+    border: 1px solid #e0d4ca;
     border-radius: 9px;
 
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow:
+        0 4px 10px rgba(70, 47, 36, 0.08);
 }
 
 .service-image {
@@ -139,7 +185,10 @@ body {
     object-position: center;
 }
 
-/* Booking form */
+/* =========================================================
+   Booking form
+========================================================= */
+
 .booking-form {
     width: 100%;
 }
@@ -153,7 +202,8 @@ body {
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
+
     min-width: 0;
 }
 
@@ -161,128 +211,191 @@ body {
     grid-column: 1 / -1;
 }
 
+/* =========================================================
+   Labels
+========================================================= */
+
 .form-group label {
     color: #674636;
-    font-size: 0.95rem;
-    font-weight: bold;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
 }
+
+/* =========================================================
+   Form controls
+========================================================= */
 
 .form-group input,
 .form-group textarea {
     width: 100%;
     min-width: 0;
-    padding: 11px 12px;
+    min-height: 43px;
+    padding: 11px 13px;
 
-    color: #333;
-    background-color: white;
+    color: #4c433e;
+    background-color: #ffffff;
 
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #d5c6ba;
+    border-radius: 7px;
 
-    font-family: Arial, sans-serif;
-    font-size: 0.95rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    line-height: 1.45;
+
+    outline: none;
 
     transition:
         border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-group textarea {
+    min-height: 105px;
+
+    resize: vertical;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: #baa491;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-    outline: none;
-
-    border-color: #674636;
+    border-color: #8e6853;
 
     box-shadow:
-        0 0 0 3px rgba(103, 70, 54, 0.12);
+        0 0 0 3px rgba(103, 70, 54, 0.1);
 }
 
-.form-group textarea {
-    min-height: 95px;
-    resize: vertical;
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a39992;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    opacity: 1;
 }
 
-/* Form buttons */
+/* =========================================================
+   Form buttons
+========================================================= */
+
 .buttons-container {
     display: flex;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-end;
+    gap: 11px;
 
     margin-top: 4px;
+    padding-top: 22px;
+
+    border-top: 1px solid #ebe2db;
 }
 
 .btn {
     display: inline-flex;
-    flex: 1;
     align-items: center;
     justify-content: center;
 
-    min-width: 0;
-    min-height: 46px;
-    padding: 11px 18px;
+    min-width: 145px;
+    min-height: 43px;
+    padding: 10px 17px;
 
-    border-radius: 6px;
+    border-radius: 7px;
 
-    font-family: Arial, sans-serif;
-    font-size: 0.95rem;
-    font-weight: bold;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
     text-align: center;
     text-decoration: none;
+    white-space: nowrap;
 
     cursor: pointer;
 
     transition:
+        color 0.2s ease,
         background-color 0.2s ease,
         border-color 0.2s ease,
-        transform 0.2s ease;
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .back-btn {
     color: #674636;
-    background-color: white;
-    border: 1px solid #cdbdaf;
+    background-color: #ffffff;
+
+    border: 1px solid #d1c0b3;
 }
 
 .back-btn:hover {
     color: #674636;
-    background-color: #f3e8d8;
-    border-color: #bca896;
+    background-color: #f6ecdd;
+    border-color: #baa491;
+
     transform: translateY(-1px);
 }
 
 .add-cart-btn {
-    color: white;
+    color: #ffffff;
     background-color: #674636;
+
     border: 1px solid #674636;
 }
 
 .add-cart-btn:hover {
-    color: white;
+    color: #ffffff;
     background-color: #835945;
     border-color: #835945;
+
+    box-shadow:
+        0 5px 11px rgba(103, 70, 54, 0.18);
+
     transform: translateY(-1px);
 }
 
-/* Error messages */
+.btn:focus-visible,
+.back-to-services-button:focus-visible {
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.15);
+}
+
+/* =========================================================
+   Error messages
+========================================================= */
+
 .booking-message {
     width: 100%;
+
     margin-bottom: 20px;
-    padding: 14px 16px;
+    padding: 14px 17px;
 
-    border-radius: 7px;
+    border-radius: 8px;
 
-    font-size: 0.95rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.84rem;
+    font-weight: 700;
     line-height: 1.5;
     text-align: center;
 }
 
 .error-message {
-    color: #9b3030;
-    background-color: #fde2e2;
-    border: 1px solid #efb8b8;
+    color: #893b38;
+    background-color: #fff1f0;
+
+    border: 1px solid #e8c0bd;
 }
 
-/* Floating cart success notification */
+/* =========================================================
+   Cart success notification
+========================================================= */
+
 .cart-success-toast {
     position: fixed;
     top: 105px;
@@ -296,12 +409,14 @@ body {
     width: min(360px, calc(100% - 30px));
     padding: 18px;
 
-    background-color: white;
-    border: 1px solid #d8cbbd;
+    background-color: #ffffff;
+
+    border: 1px solid #e0d4ca;
     border-left: 5px solid #674636;
     border-radius: 9px;
 
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 10px 28px rgba(45, 31, 24, 0.18);
 
     animation: showCartToast 0.28s ease;
 }
@@ -317,7 +432,7 @@ body {
 }
 
 .cart-success-icon {
-    display: flex;
+    display: inline-flex;
     flex: 0 0 34px;
     align-items: center;
     justify-content: center;
@@ -325,12 +440,13 @@ body {
     width: 34px;
     height: 34px;
 
-    color: white;
+    color: #ffffff;
     background-color: #674636;
+
     border-radius: 50%;
 
-    font-size: 1rem;
-    font-weight: bold;
+    font-size: 0.88rem;
+    font-weight: 700;
 }
 
 .cart-success-text {
@@ -343,14 +459,21 @@ body {
 
 .cart-success-text strong {
     color: #674636;
-    font-size: 1rem;
+
+    font-size: 0.88rem;
+    font-weight: 700;
 }
 
 .cart-success-text span {
-    color: #555;
-    font-size: 0.9rem;
+    color: #6e655f;
+
+    font-size: 0.82rem;
     line-height: 1.4;
 }
+
+/* =========================================================
+   Toast actions
+========================================================= */
 
 .cart-success-actions {
     display: flex;
@@ -364,21 +487,29 @@ body {
     align-items: center;
     justify-content: center;
 
-    min-height: 40px;
-    padding: 9px 14px;
+    min-height: 43px;
+    padding: 10px 17px;
 
-    color: white;
+    color: #ffffff;
     background-color: #674636;
-    border: 1px solid #674636;
-    border-radius: 5px;
 
-    font-size: 0.9rem;
-    font-weight: bold;
+    border: 1px solid #674636;
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
     text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .toast-view-cart-button:hover {
-    color: white;
+    color: #ffffff;
     background-color: #835945;
     border-color: #835945;
 }
@@ -388,39 +519,61 @@ body {
     align-items: center;
     justify-content: center;
 
-    width: 40px;
-    height: 40px;
+    width: 43px;
+    height: 43px;
     padding: 0;
 
     color: #674636;
-    background-color: white;
-    border: 1px solid #cdbdaf;
-    border-radius: 5px;
+    background-color: #ffffff;
 
-    font-size: 1.4rem;
+    border: 1px solid #d1c0b3;
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
     line-height: 1;
 
     cursor: pointer;
 }
 
 .toast-close-button:hover {
-    background-color: #f3e8d8;
+    background-color: #f6ecdd;
+    border-color: #baa491;
 }
 
+.toast-view-cart-button:focus-visible,
+.toast-close-button:focus-visible {
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.15);
+}
+
+/* =========================================================
+   Toast animation
+========================================================= */
+
 @keyframes showCartToast {
+
     from {
         opacity: 0;
+
         transform: translateY(-12px);
     }
 
     to {
         opacity: 1;
+
         transform: translateY(0);
     }
 }
 
-/* Tablet and smaller desktop */
+/* =========================================================
+   Responsive: tablet
+========================================================= */
+
 @media (max-width: 900px) {
+
     .booking-page-content {
         padding: 35px 20px 50px;
     }
@@ -444,16 +597,19 @@ body {
     }
 }
 
-/* Mobile */
+/* =========================================================
+   Responsive: mobile
+========================================================= */
+
 @media (max-width: 600px) {
+
     .booking-page-content {
         padding: 25px 15px 40px;
     }
 
     .back-to-services-button {
+        width: 100%;
         margin-bottom: 16px;
-        padding: 9px 14px;
-        font-size: 0.9rem;
     }
 
     .booking-container {
@@ -461,11 +617,11 @@ body {
     }
 
     .service-summary h1 {
-        font-size: 1.45rem;
+        font-size: 1.5rem;
     }
 
     .service-summary p {
-        font-size: 0.93rem;
+        font-size: 0.82rem;
     }
 
     .service-image-container {
@@ -482,7 +638,8 @@ body {
     }
 
     .buttons-container {
-        flex-direction: column;
+        align-items: stretch;
+        flex-direction: column-reverse;
     }
 
     .btn {
@@ -498,11 +655,15 @@ body {
     }
 }
 
-/* Very small mobile */
+/* =========================================================
+   Responsive: very small mobile
+========================================================= */
+
 @media (max-width: 380px) {
+
     .booking-page-content {
-        padding-right: 10px;
-        padding-left: 10px;
+        padding-right: 9px;
+        padding-left: 9px;
     }
 
     .booking-container {
@@ -514,7 +675,7 @@ body {
     }
 
     .cart-success-toast {
-        right: 10px;
-        left: 10px;
+        right: 9px;
+        left: 9px;
     }
 }

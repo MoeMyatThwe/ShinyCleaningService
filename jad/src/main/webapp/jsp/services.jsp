@@ -20,10 +20,10 @@
 <%@ include file="header.jsp"%>
 
 <link rel="stylesheet"
-	href="<%=request.getContextPath()%>/css/services.css?v=4">
+	href="<%=request.getContextPath()%>/css/services.css?v=5">
 
 <link rel="stylesheet"
-	href="<%=request.getContextPath()%>/css/home.css?v=2">
+	href="<%=request.getContextPath()%>/css/home.css?v=3">
 
 <%
 String categoryIdText = request.getParameter("category_id");
@@ -110,15 +110,25 @@ if (categoryIdText == null || categoryIdText.trim().isEmpty()) {
 
 <main class="services-page">
 
-	<div class="back-button-wrapper">
+<nav class="service-breadcrumb" aria-label="Breadcrumb">
 
-		<a href="<%=request.getContextPath()%>/jsp/categories.jsp"
-			class="back-to-categories-button"> <span class="back-arrow"
-			aria-hidden="true"> &larr; </span> <span>Back to Categories</span>
+    <a href="<%=request.getContextPath()%>/jsp/home.jsp">
+        Home
+    </a>
 
-		</a>
+    <span>/</span>
 
-	</div>
+    <a href="<%=request.getContextPath()%>/jsp/categories.jsp">
+        Categories
+    </a>
+
+    <span>/</span>
+
+    <span class="current-page">
+        <%=categoryName%>
+    </span>
+
+</nav>
 	<section class="service-details">
 
 		<div class="title-container">

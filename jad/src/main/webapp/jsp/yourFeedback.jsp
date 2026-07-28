@@ -47,13 +47,13 @@ if (errorMessage != null) {
 <title>Your Feedback | Shiny</title>
 
 <link rel="stylesheet"
-	href="<%=request.getContextPath()%>/css/home.css?v=2">
+	href="<%=request.getContextPath()%>/css/home.css?v=3">
 
 <link rel="stylesheet"
-	href="<%=request.getContextPath()%>/css/yourFeedback.css?v=6">
+	href="<%=request.getContextPath()%>/css/yourFeedback.css?v=7">
 
 <link rel="stylesheet"
-	href="<%=request.getContextPath()%>/css/authModal.css?v=2">
+	href="<%=request.getContextPath()%>/css/authModal.css?v=3">
 
 </head>
 

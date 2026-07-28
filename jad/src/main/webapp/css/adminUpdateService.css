@@ -1,44 +1,450 @@
-/*     JAD-CA1
-Class-DIT/FT/2A/23
-Student Name: Thiri Lae Win
-Admin No.: P2340739 */
-
+/*
+ * JAD-CA1
+ * Class-DIT/FT/2A/23
+ * Student Name: Thiri Lae Win, Moe Myat Thwe
+ * Admin No.: P2340739, P2340362
+ */
 
 @charset "UTF-8";
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
 body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
-        form {
-            width: 50%;
-            margin: auto;
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-        label {
-            font-size: 1rem;
-            margin-bottom: 8px;
-        }
-        input[type="text"], input[type="number"], input[type="submit"], textarea {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            font-size: 1rem;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-        }
-        input[type="submit"] {
-            background-color: #4CAF50;
-            color: white;
-            cursor: pointer;
-        }
-        input[type="submit"]:hover {
-            background-color: #45a049;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding-top: 20px;
-        }
+    width: 100%;
+    min-height: 100%;
+}
+
+body.admin-update-service-page {
+    min-height: 100vh;
+
+    color: #39332f;
+    background-color: #fff8e1;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.5;
+
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   Page layout
+========================================================= */
+
+.update-service-content {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 120px 30px 60px;
+}
+
+/* =========================================================
+   Page heading
+========================================================= */
+
+.page-heading {
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+.page-heading h1 {
+    margin: 0 0 8px;
+
+    color: #674636;
+
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.page-heading p {
+    margin: 0;
+
+    color: #6e655f;
+
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+/* =========================================================
+   Back button
+========================================================= */
+
+.back-to-services-button {
+    position: absolute;
+    top: 95px;
+    left: 30px;
+    z-index: 500;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 43px;
+    padding: 10px 17px;
+
+    color: #674636;
+    background-color: #ffffff;
+
+    border: 1px solid #d1c0b3;
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.back-to-services-button:hover {
+    color: #674636;
+    background-color: #f6ecdd;
+    border-color: #baa491;
+
+    transform: translateY(-1px);
+}
+
+.back-arrow {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* =========================================================
+   Message
+========================================================= */
+
+.service-message {
+    padding: 14px 17px;
+
+    border-radius: 8px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.error-message {
+    color: #893b38;
+    background-color: #fff1f0;
+
+    border: 1px solid #e8c0bd;
+}
+
+/* =========================================================
+   Form card
+========================================================= */
+
+.form-card {
+    width: 100%;
+    padding: 30px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e0d4ca;
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 14px rgba(70, 47, 36, 0.07);
+}
+
+.service-form {
+    width: 100%;
+}
+
+/* =========================================================
+   Form layout
+========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.form-grid .form-group {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   Labels
+========================================================= */
+
+.form-group label {
+    margin-bottom: 7px;
+
+    color: #674636;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   Inputs
+========================================================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+
+    color: #4c433e;
+    background-color: #ffffff;
+
+    border: 1px solid #d5c6ba;
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    line-height: 1.45;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group textarea {
+    min-height: 125px;
+
+    resize: vertical;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #baa491;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #8e6853;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a39992;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    opacity: 1;
+}
+
+/* =========================================================
+   Form actions
+========================================================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 11px;
+
+    margin-top: 30px;
+    padding-top: 22px;
+
+    border-top: 1px solid #ebe2db;
+}
+
+.cancel-button,
+.submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 43px;
+    padding: 10px 17px;
+
+    border-radius: 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cancel-button {
+    min-width: 120px;
+
+    color: #674636;
+    background-color: #ffffff;
+
+    border: 1px solid #d1c0b3;
+}
+
+.cancel-button:hover {
+    color: #674636;
+    background-color: #f6ecdd;
+    border-color: #baa491;
+
+    transform: translateY(-1px);
+}
+
+.submit-button {
+    min-width: 155px;
+
+    color: #ffffff;
+    background-color: #674636;
+
+    border: 1px solid #674636;
+}
+
+.submit-button:hover {
+    color: #ffffff;
+    background-color: #835945;
+    border-color: #835945;
+
+    box-shadow:
+        0 5px 11px rgba(103, 70, 54, 0.18);
+
+    transform: translateY(-1px);
+}
+
+.back-to-services-button:focus-visible,
+.cancel-button:focus-visible,
+.submit-button:focus-visible {
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.15);
+}
+
+/* =========================================================
+   Responsive: tablet
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .back-to-services-button {
+        position: static;
+
+        margin: 95px 20px 0;
+    }
+
+    .update-service-content {
+        padding: 30px 20px 50px;
+    }
+}
+
+/* =========================================================
+   Responsive: mobile
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .back-to-services-button {
+        width: calc(100% - 30px);
+        margin: 90px 15px 0;
+    }
+
+    .update-service-content {
+        padding: 28px 15px 35px;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 1.72rem;
+    }
+
+    .page-heading p {
+        font-size: 0.9rem;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-grid .form-group {
+        margin-bottom: 0;
+    }
+
+    .form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+
+        margin-top: 25px;
+    }
+
+    .cancel-button,
+    .submit-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   Responsive: very small mobile
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .update-service-content {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .back-to-services-button {
+        width: calc(100% - 18px);
+        margin-right: 9px;
+        margin-left: 9px;
+    }
+
+    .form-card {
+        padding: 15px;
+    }
+}

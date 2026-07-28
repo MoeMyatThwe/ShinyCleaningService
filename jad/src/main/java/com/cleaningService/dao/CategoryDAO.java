@@ -84,10 +84,16 @@ public class CategoryDAO {
 						resultSet.getInt(
 								"booking_count"));
 
-				categories.add(category);
+				categories.add(
+						category);
 			}
 
 		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to retrieve categories: "
+					+ e.getMessage());
+
 			e.printStackTrace();
 		}
 
@@ -95,7 +101,7 @@ public class CategoryDAO {
 	}
 
 	/*
-	 * Retrieve one category.
+	 * Retrieve one category by ID.
 	 */
 	public Category retrieveCategoryById(
 			int categoryId) {
@@ -103,7 +109,11 @@ public class CategoryDAO {
 		Category category = null;
 
 		String sql =
-				"SELECT id, name, description, image " +
+				"SELECT " +
+				"id, " +
+				"name, " +
+				"description, " +
+				"image " +
 				"FROM category " +
 				"WHERE id = ?";
 
@@ -148,6 +158,13 @@ public class CategoryDAO {
 			}
 
 		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to retrieve category ID "
+					+ categoryId
+					+ ": "
+					+ e.getMessage());
+
 			e.printStackTrace();
 		}
 
@@ -155,10 +172,60 @@ public class CategoryDAO {
 	}
 
 	/*
-	 * Create category with name, description and image.
+	 * Check whether a category exists.
+	 */
+	public boolean categoryExists(
+			int categoryId) {
+
+		String sql =
+				"SELECT 1 " +
+				"FROM category " +
+				"WHERE id = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					categoryId);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				return resultSet.next();
+			}
+
+		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to check category ID "
+					+ categoryId
+					+ ": "
+					+ e.getMessage());
+
+			e.printStackTrace();
+
+			return false;
+		}
+	}
+
+	/*
+	 * Create a category.
 	 */
 	public boolean createCategory(
 			Category category) {
+
+		if (category == null) {
+
+			return false;
+		}
 
 		String sql =
 				"INSERT INTO category " +
@@ -185,23 +252,38 @@ public class CategoryDAO {
 					3,
 					category.getImage());
 
-			return statement.executeUpdate() > 0;
+			int rowsInserted =
+					statement.executeUpdate();
+
+			return rowsInserted > 0;
 
 		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to create category: "
+					+ e.getMessage());
+
 			e.printStackTrace();
+
 			return false;
 		}
 	}
 
 	/*
-	 * Update category information without changing image.
+	 * Update category information without changing its image.
 	 */
 	public boolean updateCategory(
 			Category category) {
 
+		if (category == null) {
+
+			return false;
+		}
+
 		String sql =
 				"UPDATE category " +
-				"SET name = ?, description = ? " +
+				"SET name = ?, " +
+				"description = ? " +
 				"WHERE id = ?";
 
 		try (
@@ -224,16 +306,27 @@ public class CategoryDAO {
 					3,
 					category.getId());
 
-			return statement.executeUpdate() > 0;
+			int rowsUpdated =
+					statement.executeUpdate();
+
+			return rowsUpdated > 0;
 
 		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to update category ID "
+					+ category.getId()
+					+ ": "
+					+ e.getMessage());
+
 			e.printStackTrace();
+
 			return false;
 		}
 	}
 
 	/*
-	 * Update category image separately.
+	 * Update a category image separately.
 	 */
 	public boolean updateCategoryImage(
 			int categoryId,
@@ -260,19 +353,160 @@ public class CategoryDAO {
 					2,
 					categoryId);
 
-			return statement.executeUpdate() > 0;
+			int rowsUpdated =
+					statement.executeUpdate();
+
+			return rowsUpdated > 0;
 
 		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to update image for category ID "
+					+ categoryId
+					+ ": "
+					+ e.getMessage());
+
 			e.printStackTrace();
+
 			return false;
 		}
 	}
 
 	/*
-	 * Delete category.
+	 * Count how many services belong to a category.
+	 *
+	 * A category should not be deleted while services
+	 * still reference it.
+	 */
+	public int countServicesByCategory(
+			int categoryId) {
+
+		String sql =
+				"SELECT COUNT(*) AS service_count " +
+				"FROM service " +
+				"WHERE category_id = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					categoryId);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				if (resultSet.next()) {
+
+					return resultSet.getInt(
+							"service_count");
+				}
+			}
+
+		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to count services for category ID "
+					+ categoryId
+					+ ": "
+					+ e.getMessage());
+
+			e.printStackTrace();
+		}
+
+		return 0;
+	}
+
+	/*
+	 * Count how many bookings are connected to services
+	 * under a category.
+	 */
+	public int countBookingsByCategory(
+			int categoryId) {
+
+		String sql =
+				"SELECT COUNT(DISTINCT b.id) AS booking_count " +
+				"FROM service s " +
+				"INNER JOIN bookings b " +
+				"ON b.serviceid = s.id " +
+				"WHERE s.category_id = ?";
+
+		try (
+			Connection connection =
+					DBConnection.getConnection();
+
+			PreparedStatement statement =
+					connection.prepareStatement(sql)
+		) {
+
+			statement.setInt(
+					1,
+					categoryId);
+
+			try (
+				ResultSet resultSet =
+						statement.executeQuery()
+			) {
+
+				if (resultSet.next()) {
+
+					return resultSet.getInt(
+							"booking_count");
+				}
+			}
+
+		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to count bookings for category ID "
+					+ categoryId
+					+ ": "
+					+ e.getMessage());
+
+			e.printStackTrace();
+		}
+
+		return 0;
+	}
+	
+
+	/*
+	 * Delete a category.
+	 *
+	 * The method checks for connected services before
+	 * attempting the delete. This prevents foreign-key errors.
 	 */
 	public boolean deleteCategory(
-			int id) {
+			int categoryId) {
+
+		if (!categoryExists(
+				categoryId)) {
+
+			return false;
+		}
+
+		int serviceCount =
+				countServicesByCategory(
+						categoryId);
+
+		if (serviceCount > 0) {
+
+			System.err.println(
+					"Category ID "
+					+ categoryId
+					+ " cannot be deleted because it contains "
+					+ serviceCount
+					+ " service(s).");
+
+			return false;
+		}
 
 		String sql =
 				"DELETE FROM category " +
@@ -288,12 +522,23 @@ public class CategoryDAO {
 
 			statement.setInt(
 					1,
-					id);
+					categoryId);
 
-			return statement.executeUpdate() > 0;
+			int rowsDeleted =
+					statement.executeUpdate();
+
+			return rowsDeleted > 0;
 
 		} catch (SQLException e) {
+
+			System.err.println(
+					"Unable to delete category ID "
+					+ categoryId
+					+ ": "
+					+ e.getMessage());
+
 			e.printStackTrace();
+
 			return false;
 		}
 	}

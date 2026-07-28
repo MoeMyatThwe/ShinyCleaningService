@@ -1,20 +1,20 @@
 /*
-JAD-CA1
-Class-DIT/FT/2A/23
-Student Name: Thiri Lae Win, Moe Myat Thwe
-Admin No.: P2340739, P2340362
-*/
+ * JAD-CA1
+ * Class-DIT/FT/2A/23
+ * Student Name: Thiri Lae Win, Moe Myat Thwe
+ * Admin No.: P2340739, P2340362
+ */
 
 @charset "UTF-8";
 
-/* =========================
+/* =========================================================
    Global reset
-========================= */
+========================================================= */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html,
@@ -24,14 +24,29 @@ body {
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #333333;
+    min-height: 100vh;
+
+    color: #39332f;
     background-color: #fff8e1;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.5;
+
+    overflow-x: hidden;
 }
 
-/* =========================
+/* Ensure controls inherit the standard font */
+button,
+input,
+select,
+textarea {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =========================================================
    Main authentication page
-========================= */
+========================================================= */
 
 .auth-page {
     display: flex;
@@ -40,14 +55,14 @@ body {
 
     width: 100%;
     min-height: 100vh;
-    padding: 42px 24px;
+    padding: 40px 30px;
 
     background-color: #fff8e1;
 }
 
-/* =========================
+/* =========================================================
    Authentication card
-========================= */
+========================================================= */
 
 .auth-card {
     display: grid;
@@ -59,63 +74,78 @@ body {
     overflow: hidden;
 
     background-color: #ffffff;
-    border: 1px solid #dfd1c4;
-    border-radius: 14px;
 
-    box-shadow: 0 10px 30px rgba(71, 48, 37, 0.14);
+    border: 1px solid #e0d4ca;
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 24px rgba(70, 47, 36, 0.11);
 }
 
 .login-layout {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(360px, 0.82fr);
 }
 
 .register-layout {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(330px, 0.75fr);
+
+    max-width: 1180px;
+    min-height: 720px;
 }
 
-/* =========================
+/* =========================================================
    Form section
-========================= */
+========================================================= */
 
 .auth-form-section {
     display: flex;
     flex-direction: column;
     justify-content: center;
 
-    padding: 48px 70px;
+    min-width: 0;
+    padding: 48px 52px;
 }
 
 .register-form-section {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding: 42px 48px;
 }
 
-/* =========================
+/* =========================================================
    Logo
-========================= */
+========================================================= */
 
 .auth-logo {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    align-self: flex-start;
+    gap: 10px;
 
     width: fit-content;
-    margin-bottom: 42px;
+    margin-bottom: 34px;
 
     color: #674636;
 
-    font-size: 1.85rem;
-    font-weight: bold;
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1;
     text-decoration: none;
+
+    transition: color 0.2s ease;
 }
 
 .auth-logo img {
     display: block;
 
-    width: 52px;
-    height: 52px;
+    width: 46px;
+    height: 46px;
 
     object-fit: cover;
+
+    border: 1px solid #e0d4ca;
     border-radius: 50%;
 }
 
@@ -123,57 +153,54 @@ body {
     color: #835945;
 }
 
-/* =========================
+/* =========================================================
    Heading
-========================= */
+========================================================= */
 
 .auth-heading {
-    margin-bottom: 30px;
+    margin-bottom: 27px;
 }
 
 .auth-heading h1 {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
 
     color: #674636;
 
-    font-size: 2.4rem;
-    font-weight: bold;
+    font-size: 2.25rem;
+    font-weight: 700;
     line-height: 1.2;
+    letter-spacing: 0;
+
+    text-shadow: none;
 }
 
 .auth-heading p {
     margin: 0;
 
-    color: #625b56;
+    color: #6e655f;
 
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 0.98rem;
+    line-height: 1.55;
 }
 
-/* =========================
+/* =========================================================
    Form layout
-========================= */
+========================================================= */
 
 .auth-form {
     width: 100%;
 }
 
-/*
- * Spacing for normal login, forgot-password,
- * and reset-password forms.
- */
 .auth-form > .form-group {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
-/*
- * Registration uses a grid, so spacing is handled
- * by the grid gap instead of margins.
- */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 20px;
+    gap: 18px 20px;
+
+    width: 100%;
 }
 
 .form-grid .form-group {
@@ -183,7 +210,7 @@ body {
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 7px;
 
     min-width: 0;
 }
@@ -192,20 +219,25 @@ body {
     grid-column: 1 / -1;
 }
 
+/* =========================================================
+   Labels
+========================================================= */
+
 .form-group label {
     display: block;
+
     margin: 0;
 
-    color: #4f3529;
+    color: #674636;
 
-    font-size: 0.95rem;
-    font-weight: bold;
+    font-size: 0.82rem;
+    font-weight: 700;
     line-height: 1.4;
 }
 
-/* =========================
+/* =========================================================
    Inputs
-========================= */
+========================================================= */
 
 .form-group input,
 .form-group textarea,
@@ -213,19 +245,21 @@ body {
     display: block;
 
     width: 100%;
-    min-height: 48px;
+    min-height: 43px;
     margin: 0;
-    padding: 12px 14px;
+    padding: 11px 13px;
 
-    color: #333333;
+    color: #4c433e;
     background-color: #ffffff;
 
-    border: 1px solid #cfc4ba;
+    border: 1px solid #d5c6ba;
     border-radius: 7px;
 
-    font-family: Arial, sans-serif;
-    font-size: 0.96rem;
-    line-height: 1.4;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    line-height: 1.45;
+
+    outline: none;
 
     transition:
         border-color 0.2s ease,
@@ -235,28 +269,37 @@ body {
 
 .form-group textarea {
     min-height: 110px;
+
     resize: vertical;
+}
+
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+    border-color: #baa491;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #96918d;
+    color: #a39992;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    opacity: 1;
 }
 
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-    outline: none;
-
-    border-color: #674636;
+    border-color: #8e6853;
 
     box-shadow:
-        0 0 0 3px rgba(103, 70, 54, 0.13);
+        0 0 0 3px rgba(103, 70, 54, 0.1);
 }
 
-/* =========================
+/* =========================================================
    Password fields
-========================= */
+========================================================= */
 
 .password-container {
     position: relative;
@@ -266,16 +309,15 @@ body {
 
 .password-container input {
     width: 100%;
-    padding-right: 54px;
+    padding-right: 46px;
 }
 
-/* Hide Edge/Internet Explorer built-in eye icon */
+/* Hide built-in browser password icons */
 .password-container input::-ms-reveal,
 .password-container input::-ms-clear {
     display: none;
 }
 
-/* Hide browser autofill controls where supported */
 .password-container input::-webkit-credentials-auto-fill-button,
 .password-container input::-webkit-contacts-auto-fill-button {
     position: absolute;
@@ -287,36 +329,36 @@ body {
     pointer-events: none;
 }
 
-/* Hide old PNG eye images */
+/* Hide old image-based eye controls */
 .password-container > img {
     display: none !important;
 }
 
-/* Single Font Awesome eye button */
 .password-toggle-button {
     position: absolute;
     top: 50%;
-    right: 10px;
+    right: 7px;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     padding: 0;
 
-    color: #817d79;
+    color: #887970;
     background-color: transparent;
 
     border: none;
-    border-radius: 50%;
+    border-radius: 6px;
 
-    font-size: 1.15rem;
+    font-size: 0.88rem;
     line-height: 1;
 
-    transform: translateY(-50%);
     cursor: pointer;
+
+    transform: translateY(-50%);
 
     transition:
         color 0.2s ease,
@@ -326,7 +368,7 @@ body {
 
 .password-toggle-button:hover {
     color: #674636;
-    background-color: #f3e8d8;
+    background-color: #f6ecdd;
 }
 
 .password-toggle-button:active {
@@ -336,42 +378,45 @@ body {
 }
 
 .password-toggle-button:focus-visible {
-    outline: 2px solid #674636;
-    outline-offset: 2px;
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.12);
 }
 
 .password-toggle-button i {
     pointer-events: none;
 }
 
-/* =========================
+/* =========================================================
    Forgot-password link
-========================= */
+========================================================= */
 
 .forgot-password-row {
     display: flex;
     justify-content: flex-end;
 
-    margin-top: -8px;
-    margin-bottom: 22px;
+    margin-top: -7px;
+    margin-bottom: 20px;
 }
 
 .forgot-password-row a {
     color: #674636;
 
-    font-size: 0.9rem;
-    font-weight: bold;
+    font-size: 0.82rem;
+    font-weight: 700;
     text-decoration: none;
 }
 
 .forgot-password-row a:hover {
     color: #835945;
+
     text-decoration: underline;
 }
 
-/* =========================
-   Main button
-========================= */
+/* =========================================================
+   Main authentication button
+========================================================= */
 
 .auth-button {
     display: inline-flex;
@@ -379,10 +424,8 @@ body {
     justify-content: center;
 
     width: 100%;
-    min-height: 48px;
-    padding: 12px 20px;
-
-    margin-top: 2px;
+    min-height: 43px;
+    padding: 10px 17px;
 
     color: #ffffff;
     background-color: #674636;
@@ -390,15 +433,18 @@ body {
     border: 1px solid #674636;
     border-radius: 7px;
 
-    font-family: Arial, sans-serif;
-    font-size: 1rem;
-    font-weight: bold;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1;
     text-align: center;
     text-decoration: none;
+    white-space: nowrap;
 
     cursor: pointer;
 
     transition:
+        color 0.2s ease,
         background-color 0.2s ease,
         border-color 0.2s ease,
         transform 0.2s ease,
@@ -410,10 +456,10 @@ body {
     background-color: #835945;
     border-color: #835945;
 
-    transform: translateY(-1px);
-
     box-shadow:
-        0 5px 12px rgba(103, 70, 54, 0.18);
+        0 5px 11px rgba(103, 70, 54, 0.18);
+
+    transform: translateY(-1px);
 }
 
 .auth-button:active {
@@ -421,24 +467,26 @@ body {
 }
 
 .auth-button:focus-visible {
-    outline: 2px solid #674636;
-    outline-offset: 3px;
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(103, 70, 54, 0.15);
 }
 
 .auth-button-link {
     text-decoration: none;
 }
 
-/* =========================
+/* =========================================================
    Login/register switch
-========================= */
+========================================================= */
 
 .auth-switch {
-    margin-top: 26px;
+    margin: 24px 0 0;
 
-    color: #625b56;
+    color: #6e655f;
 
-    font-size: 0.94rem;
+    font-size: 0.84rem;
     line-height: 1.5;
     text-align: center;
 }
@@ -446,26 +494,28 @@ body {
 .auth-switch a {
     color: #674636;
 
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
 }
 
 .auth-switch a:hover {
     color: #835945;
+
     text-decoration: underline;
 }
 
-/* =========================
+/* =========================================================
    Inline messages
-========================= */
+========================================================= */
 
 .auth-inline-message {
     margin-bottom: 20px;
-    padding: 14px 16px;
+    padding: 14px 17px;
 
-    border-radius: 7px;
+    border-radius: 8px;
 
-    font-size: 0.94rem;
+    font-size: 0.84rem;
+    font-weight: 700;
     line-height: 1.5;
     text-align: center;
 }
@@ -475,29 +525,33 @@ body {
 }
 
 .auth-inline-message.error-message {
-    color: #8f2f2f;
-    background-color: #fde5e5;
-    border: 1px solid #edbaba;
+    color: #893b38;
+    background-color: #fff1f0;
+
+    border: 1px solid #e8c0bd;
 }
 
 .auth-inline-message.success-message {
-    color: #2e6a40;
-    background-color: #e2f4e7;
-    border: 1px solid #b9dfc3;
+    color: #315f3c;
+    background-color: #e4f5e8;
+
+    border: 1px solid #b7dfc0;
 }
 
-/* =========================
+/* =========================================================
    Illustration section
-========================= */
+========================================================= */
 
 .auth-image-section {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 45px;
+    min-width: 0;
+    padding: 45px 38px;
 
     background-color: #f4ead8;
+
     border-left: 1px solid #e2d4c4;
 }
 
@@ -513,7 +567,7 @@ body {
 
     width: 100%;
     max-width: 330px;
-    height: 330px;
+    max-height: 310px;
 
     margin: 0 auto 28px;
 
@@ -521,12 +575,12 @@ body {
 }
 
 .image-content h2 {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
 
     color: #674636;
 
-    font-size: 1.65rem;
-    font-weight: bold;
+    font-size: 1.18rem;
+    font-weight: 700;
     line-height: 1.3;
 }
 
@@ -535,18 +589,18 @@ body {
 
     color: #625b56;
 
-    font-size: 0.96rem;
-    line-height: 1.65;
+    font-size: 0.84rem;
+    line-height: 1.6;
 }
 
-/* =========================
+/* =========================================================
    Browser autofill
-========================= */
+========================================================= */
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #333333;
+    -webkit-text-fill-color: #4c433e;
 
     box-shadow:
         0 0 0 1000px #ffffff inset;
@@ -555,9 +609,9 @@ input:-webkit-autofill:focus {
         background-color 5000s ease-in-out 0s;
 }
 
-/* =========================
+/* =========================================================
    Validation styles
-========================= */
+========================================================= */
 
 .form-group input:invalid:not(:placeholder-shown) {
     border-color: #b85a5a;
@@ -567,14 +621,14 @@ input:-webkit-autofill:focus {
     border-color: #7f9b84;
 }
 
-/* =========================
-   Tablet
-========================= */
+/* =========================================================
+   Responsive: tablet
+========================================================= */
 
 @media (max-width: 950px) {
 
     .auth-page {
-        padding: 32px 18px;
+        padding: 30px 20px;
     }
 
     .auth-card {
@@ -589,31 +643,32 @@ input:-webkit-autofill:focus {
 
     .auth-form-section,
     .register-form-section {
-        padding: 42px 50px;
+        padding: 42px;
     }
 
     .auth-image-section {
-        min-height: 420px;
+        min-height: 380px;
 
         border-top: 1px solid #e2d4c4;
         border-left: none;
     }
 
     .image-content img {
-        height: 280px;
+        max-width: 280px;
+        max-height: 240px;
     }
 }
 
-/* =========================
-   Mobile
-========================= */
+/* =========================================================
+   Responsive: mobile
+========================================================= */
 
 @media (max-width: 650px) {
 
     .auth-page {
         align-items: flex-start;
 
-        padding: 18px 12px;
+        padding: 20px 15px;
     }
 
     .auth-card {
@@ -622,31 +677,29 @@ input:-webkit-autofill:focus {
 
     .auth-form-section,
     .register-form-section {
-        padding: 32px 22px;
+        padding: 30px 22px;
     }
 
     .auth-logo {
-        margin-bottom: 30px;
-
-        font-size: 1.6rem;
+        margin-bottom: 27px;
     }
 
     .auth-logo img {
-        width: 46px;
-        height: 46px;
+        width: 42px;
+        height: 42px;
     }
 
     .auth-heading h1 {
-        font-size: 1.95rem;
+        font-size: 1.72rem;
     }
 
     .auth-heading p {
-        font-size: 0.94rem;
+        font-size: 0.9rem;
     }
 
     .form-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
     }
 
     .form-group.full-width {
@@ -654,54 +707,54 @@ input:-webkit-autofill:focus {
     }
 
     .auth-form > .form-group {
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }
 
     .auth-image-section {
-        padding: 34px 22px;
+        min-height: auto;
+        padding: 30px 22px;
     }
 
     .image-content img {
-        max-width: 270px;
-        height: 240px;
+        max-width: 230px;
+        max-height: 200px;
+
+        margin-bottom: 22px;
     }
 
     .image-content h2 {
-        font-size: 1.4rem;
+        font-size: 1.1rem;
     }
 }
 
-/* =========================
-   Very small mobile
-========================= */
+/* =========================================================
+   Responsive: very small mobile
+========================================================= */
 
 @media (max-width: 380px) {
 
     .auth-page {
-        padding-right: 8px;
-        padding-left: 8px;
+        padding-right: 9px;
+        padding-left: 9px;
     }
 
     .auth-form-section,
-    .register-form-section {
+    .register-form-section,
+    .auth-image-section {
         padding-right: 17px;
         padding-left: 17px;
-    }
-
-    .auth-heading h1 {
-        font-size: 1.7rem;
     }
 
     .form-group input,
     .form-group textarea,
     .form-group select {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
     }
 
     .password-toggle-button {
         right: 7px;
 
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
     }
 }

@@ -25,7 +25,7 @@
 	<title>Update Category</title>
 
 	<link rel="stylesheet"
-		href="<%=request.getContextPath()%>/css/adminUpdateCategory.css?v=1">
+		href="<%=request.getContextPath()%>/css/adminUpdateCategory.css?v=2">
 </head>
 
 <body>

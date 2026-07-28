@@ -22,7 +22,7 @@ body {
 
 body {
     min-height: 100vh;
-    font-family: Arial, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
     color: #333;
     background-color: #fff8e1;
 }
@@ -171,7 +171,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 7px;
 
-    font-family: Arial, sans-serif;
+    font-family:  Georgia, "Times New Roman", serif;
     font-size: 0.95rem;
 }
 
@@ -213,7 +213,7 @@ body {
     border: 1px solid #cdbdaf;
     border-radius: 6px;
 
-    font-family: Arial, sans-serif;
+    font-family:  Georgia, "Times New Roman", serif;
     font-size: 0.88rem;
 
     cursor: pointer;
@@ -268,7 +268,7 @@ body {
     border: 1px solid #cdbdaf;
     border-radius: 22px;
 
-    font-family: Arial, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 0.9rem;
     font-weight: bold;
 
@@ -407,7 +407,7 @@ body {
     border: 1px solid #ccc;
     border-radius: 6px;
 
-    font-family: Arial, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
 }
 
 .date-filter-group input:focus {
@@ -429,7 +429,7 @@ body {
     border: 1px solid #cdbdaf;
     border-radius: 22px;
 
-    font-family: Arial, sans-serif;
+    font-family:  Georgia, "Times New Roman", serif;
     font-size: 0.9rem;
     font-weight: bold;
 
@@ -500,13 +500,21 @@ body {
     color: white;
     background-color: #674636;
 
-    font-weight: bold;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
     white-space: nowrap;
 }
 
 .booking-table td {
     background-color: white;
     white-space: nowrap;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.84rem;
+    color: #48413d;
 }
 
 .booking-table tbody tr:nth-child(even) td {
@@ -562,8 +570,11 @@ body {
 
     border-radius: 20px;
 
-    font-size: 0.85rem;
-    font-weight: bold;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
     white-space: nowrap;
 }
 
@@ -706,6 +717,109 @@ body {
 
 .empty-row:hover .empty-message {
     background-color: white;
+}
+
+/* =========================================================
+   Final typography consistency override
+   Must remain at the very bottom of this file
+========================================================= */
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.page-heading h1 {
+    margin: 0 0 8px;
+
+    color: #674636;
+
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+
+    text-shadow: none;
+}
+
+.page-heading p {
+    color: #6e655f;
+
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+.section-heading h2 {
+    margin: 0 0 5px;
+
+    color: #674636;
+
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    color: #817770;
+
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.search-container input {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+}
+
+.page-button,
+.filter-dropdown-button,
+.reset-filter-button {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.filter-dropdown-title,
+.filter-checkbox span,
+.date-filter-group label,
+.date-filter-group input {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.booking-table {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.booking-table th {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.booking-table td {
+    color: #48413d;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.status {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.booking-edit-button {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.88rem;
+    font-weight: 700;
 }
 
 /* Responsive layout */
